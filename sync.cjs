@@ -1,0 +1,10 @@
+const fs = require('node:fs');
+const {models,render} = require('./nexa-maths.js');
+const source = fs.readFileSync(__dirname+'/nexa-maths.js','utf8');
+const file=__dirname+'/index.html';
+const page=fs.readFileSync(file,'utf8');
+const start=page.indexOf('// SPDX-License-Identifier: MIT');
+const end=page.indexOf('\nconst { models, render } = NexaMaths;',start);
+if(start<0||end<0)throw new Error('Cannot locate the embedded library');
+fs.writeFileSync(file,page.slice(0,start)+source+page.slice(end));
+for(const model of models)fs.writeFileSync(__dirname+'/svg/'+model.id+'.svg',render(model.id));

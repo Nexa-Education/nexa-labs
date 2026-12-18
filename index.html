@@ -1,0 +1,724 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexa · Maths tools</title>
+<style>
+*{box-sizing:border-box} :root{--ink:#251c35;--muted:#666174;--rule:#e6e1ed;--lime:#c8f23d;--tint:#f3effb;--purple:#6541aa}
+body{margin:0;background:#f7f6fa;color:var(--ink);font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}button,input,select{font:inherit;color:inherit}button,select,input{background:white;border:1px solid var(--rule);border-radius:10px;padding:9px 14px;min-height:40px}button{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:600;cursor:pointer;white-space:nowrap}button:hover:not(:disabled){background:var(--tint);border-color:#bca8e2}button:disabled{opacity:.4;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #8b5cdb;outline-offset:2px}
+header,nav,.row,.tools,.pair,.actions,.field,.name,.foot,.ink,.step{display:flex;align-items:center;gap:10px}
+header{height:76px;background:white;border-bottom:1px solid var(--rule);padding:0 32px;justify-content:space-between}header .name{gap:18px;font-size:17px;font-weight:600;letter-spacing:-.4px}
+.name svg{width:86px;height:auto}.name span{border-left:1px solid #ddd6e6;padding:4px 0 4px 18px}button svg{width:19px;height:19px;flex-shrink:0}button.dark{background:var(--ink);color:white;border-color:var(--ink)}button.dark:hover:not(:disabled){background:#493365}
+#wrap{display:grid;grid-template-columns:272px 1fr;height:calc(100dvh - 76px);max-width:1960px;margin:auto}aside{background:white;border-right:1px solid var(--rule);overflow:auto;padding:0 15px 30px}.search{position:sticky;top:0;background:white;padding:22px 4px 10px;z-index:1}.search input{width:100%;background:#f7f6fa;padding-left:36px;font-size:15px}.search>svg{position:absolute;top:34px;left:15px;width:18px;color:var(--muted)}aside h2{font-size:12px;margin:16px 9px 8px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted)}
+#list button{border-color:transparent;display:flex;gap:12px;width:100%;justify-content:flex-start;text-align:left;white-space:normal;padding:6px 10px;font-size:14px;font-weight:500;margin-bottom:2px;line-height:1.25}#list svg{width:49px;height:34px;border:1px solid var(--rule);border-radius:6px;background:white}#list button[aria-current=true]{background:#ece5f9;font-weight:700;border-color:#ded1f6}
+main{min-width:0;padding:26px clamp(20px,3vw,52px);display:flex;flex-direction:column;overflow:auto}.row,.foot{justify-content:space-between}.row{margin-bottom:15px}h1{font-size:clamp(27px,2.6vw,40px);letter-spacing:-1.3px;line-height:1.16;margin:0}#hint{font-size:15px;color:var(--muted);margin:7px 0 0}#reset{background:none;border-color:transparent}#controls{display:flex;flex-wrap:wrap;gap:12px 23px;margin:0 0 20px}.field{font-weight:600;font-size:14px;gap:10px}.step{border-radius:10px;border:1px solid #dbd6e3;gap:0;overflow:hidden;background:white}.step input{font-variant-numeric:tabular-nums;appearance:textfield;-moz-appearance:textfield}.step input::-webkit-inner-spin-button,.step input::-webkit-outer-spin-button{-webkit-appearance:none}.step>*{border:0;border-radius:0;min-height:37px;padding:4px;font-size:16px;text-align:center;width:46px}.step button{width:34px;color:#6541aa;font-size:21px;line-height:1}.step>*:focus-visible{outline-offset:-3px}
+.board{background:white;border:1px solid #e0dce7;border-radius:18px;box-shadow:0 3px 8px #20143805;display:flex;flex-direction:column;flex:1;min-height:390px;overflow:hidden}.tools{border-bottom:1px solid #efeaf3;padding:12px 16px;flex-wrap:wrap;gap:7px}.tools button,.foot button{padding:7px 10px;min-height:37px;border-color:transparent;font-size:14px}.tools button[aria-pressed=true]{background:var(--lime);color:#201a2e}.pair,.ink{gap:4px}.sep{height:24px;border-left:1px solid var(--rule);margin:0 4px}.ink button{padding:5px;min-height:32px;width:32px;border-radius:100%}.ink button[aria-pressed=true]{background:white;border:2px solid var(--ink)}.ink i{display:block;border-radius:100%;height:18px;width:18px;background:var(--c)}.grow{flex:1}.tools [hidden],[hidden]{display:none!important}
+#stage{position:relative;flex:1;min-height:245px;touch-action:none;cursor:default;overflow:hidden;user-select:none;-webkit-user-select:none}#stage>svg{position:absolute;width:100%;height:100%;inset:0}#stage [data-cell]{cursor:pointer}#stage [data-piece]{cursor:grab}#stage[data-mode=pen] *,#stage[data-mode=erase] *{cursor:crosshair}#annotations{pointer-events:none}.foot{padding:7px 17px;border-top:1px solid #efeaf3;color:var(--muted);font-size:13px;min-height:47px}.foot button{color:var(--ink)}#info{font-variant-numeric:tabular-nums}#mobile{display:none}#alert{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);padding:12px 22px;background:var(--ink);color:white;border-radius:12px;z-index:5}
+@media(max-width:1100px){#wrap{grid-template-columns:235px 1fr}aside{padding:0 9px 30px}main{padding:22px 18px}.tools{padding:9px}.tools button{padding:6px}.ink button{padding:4px}.sep{display:none}.field{gap:6px}#controls{gap:9px 12px}}
+@media(max-width:900px){aside{display:none}#wrap{display:block;height:auto}#mobile{display:block;width:100%;margin-bottom:18px}main{min-height:calc(100dvh - 70px)}header{height:66px;padding:0 18px}.board{min-height:480px}#stage{min-height:260px}.name svg{width:72px}}
+@media(max-width:620px){header .name span,.actions button span,#reset span,.tools .optional{display:none}main{padding:14px 10px}.board{min-height:385px}.tools{gap:3px}#stage{min-height:218px}.foot{padding:7px 10px;gap:2px}.foot button{padding:5px;font-size:13px}.row{align-items:flex-start;margin:2px 3px 16px}#controls{margin:0 4px 14px;gap:9px 14px}.field{font-size:13px;flex-direction:column;align-items:flex-start}.step>*{width:38px}.step button{width:32px}.tools .grow{display:none}#hint{font-size:14px}button{padding:8px 11px}.ink{gap:0}.ink button{width:29px;min-height:29px}#info{font-size:12px}.tools button{font-size:13px}#mobile{margin-bottom:14px}#alert{width:85%}}
+@media print{body,main,#wrap,.board,#stage{display:block!important;background:white;padding:0;margin:0;height:auto;min-height:0;border:none;box-shadow:none;overflow:visible}header,aside,.row,#controls,.tools,.foot,#mobile,#alert{display:none!important}#stage>svg{position:static;width:100%;height:auto}@page{size:landscape;margin:15mm}}
+
+@media(max-width:620px){header{padding:0 12px}.actions{gap:6px}.actions button{font-size:13px;padding:8px}.name svg{width:66px}#print{display:none}.foot{flex-wrap:wrap}.tools{justify-content:center}.tools>.pair:last-child{margin-left:auto}.tools>.pair:first-child{margin-right:auto}.board{min-height:440px}#stage{flex:1}.ink{margin-left:auto}}
+@media(max-width:360px){.name svg{width:54px}.actions button{padding:7px}.actions button svg{display:none}}
+.foot label{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;cursor:pointer}.foot input{min-height:0;accent-color:#6541aa;width:17px;height:17px;margin:0} .foot{flex-wrap:wrap} .foot .pair{flex-wrap:wrap}
+@media print{.foot{display:none!important}}
+#stage[data-mode=pen],#stage[data-mode=erase]{background:#f8f7fa}#stage[data-mode=pen]>svg,#stage[data-mode=erase]>svg{filter:drop-shadow(0 0 1px #c0b6d6)}@media print{#stage[data-mode]{background:white}#stage[data-mode]>svg{filter:none}}
+.picker,#mobileSearch{display:none}
+.search input{padding:10px 44px 10px 13px;background:white;border:2px solid #443555;font-size:15px;min-height:46px}
+#searchAction{position:absolute;top:25px;right:7px;min-height:40px;width:39px;border:0;padding:8px;color:#332643;background:transparent}
+#searchAction:hover{background:#f0e8fd}
+.search input::placeholder,#filter::placeholder{color:#615573;opacity:1}
+@media screen and (max-width:900px){
+main{position:relative}
+.picker{display:flex;align-items:stretch;gap:9px;margin:0 0 19px}
+.select-wrap{flex:1;position:relative;min-width:0}
+.select-wrap:after{content:"";position:absolute;top:calc(50% - 8px);right:19px;width:10px;height:10px;border:solid #2b1c3a;border-width:0 3px 3px 0;transform:rotate(45deg);pointer-events:none}
+#mobile,#find{margin:0;min-height:49px;border:2px solid #31233f;box-shadow:0 2px 0 #31233f;border-radius:12px;color:#241c33}
+#mobile{appearance:none;-webkit-appearance:none;padding:10px 44px 10px 15px;font-size:16px;font-weight:650;white-space:nowrap;text-overflow:ellipsis;background:white}
+#find{width:50px;flex-shrink:0;background:#e9dff9;padding:10px}
+#find[aria-expanded=true]{background:#c8f23d}
+#find svg{width:23px;height:23px;stroke-width:2.4}
+#mobileSearch{display:block;position:absolute;top:81px;left:18px;right:18px;padding:12px;z-index:3;background:white;border:2px solid #31233f;border-radius:14px;box-shadow:0 10px 26px #241c3326}
+#filter{width:100%;font-size:16px;margin:1px 0 9px;padding:10px 12px;border-color:#756289}
+#matches{max-height:min(43dvh,350px);overflow:auto;overscroll-behavior:contain}
+#matches button{display:block;text-align:left;white-space:normal;border:0;width:100%;font-weight:550;padding:11px 13px;min-height:44px}
+#matches button:focus-visible{outline-offset:-3px}
+#matches button:hover{background:#f1eafa}
+}
+@media screen and (max-width:620px){#mobileSearch{top:74px;left:10px;right:10px}#mobile{margin-bottom:0}.picker{margin-bottom:18px}}
+@media print{.picker,#mobileSearch{display:none!important}}
+
+.return{font-weight:700;background:#2a1219;color:#fffef5;padding:10px 17px;border-radius:30px;text-decoration:none;line-height:1.3;display:inline-flex;align-items:center;white-space:nowrap;font-size:15px}.return:hover{background:#6b022b}.return:focus-visible,a:focus-visible{outline:3px solid #764bc1;outline-offset:3px}
+#toolnav{display:flex;align-items:center;gap:14px}#toolnav svg{width:83px;height:auto}#toolnav .toLabs,.guideLink{font-size:15px;text-underline-offset:4px;font-weight:600;color:#6b022b}.catalogueNav{display:flex;justify-content:space-between;align-items:center;gap:12px}.catalogueTitle{display:flex;justify-content:space-between;align-items:end;gap:24px;margin:42px 0 20px}.catalogueTitle p{margin:10px 0 0;font-size:17px;color:#544051}.catalogueTitle h1{font-size:clamp(32px,4.5vw,58px);letter-spacing:-.04em}.catsearch{display:flex;align-items:center;gap:9px;border:2px solid #251c35;padding:2px 12px;border-radius:14px;background:white;min-width:245px}.catsearch:focus-within{outline:3px solid #b396e6}.catsearch input{border:0;padding:7px;min-width:0;flex:1;outline:0}.catsearch svg{width:20px;stroke:currentColor;stroke-width:2;fill:none}.catsearch input:focus-visible{outline:0}
+#catalogue{max-width:1260px;padding:32px 32px 72px;margin:auto;color:#2a1219}#categories{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 32px}#categories button{border-radius:40px;font-size:14px}#categories [aria-pressed=true]{background:#e2fb84;border-color:#c3dd64}#collection{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}#collection a{display:flex;flex-direction:column;text-decoration:none;color:inherit;gap:8px;justify-content:space-between;border-radius:20px;overflow:hidden;background:white;border:1px solid #e6e1ed;padding:9px 10px 18px;transition:transform .2s}#collection a:hover{transform:translateY(-3px);border-color:#6b022b}#collection svg{width:100%;height:auto;display:block}#collection span{display:flex;justify-content:space-between;font-size:17px;line-height:1.25;font-weight:650;padding:0 9px;gap:6px}#collection p{grid-column:1/-1}body:has(#catalogue:not([hidden])){background:#f7f3ef}body:has(#catalogue:not([hidden])) #wrap,body:has(#catalogue:not([hidden])) header{display:none}
+@media(max-width:900px){#collection{grid-template-columns:repeat(3,minmax(0,1fr))}.catalogueTitle{align-items:stretch;flex-direction:column;gap:18px}#toolnav svg{display:none}#catalogue{padding:24px 18px}}
+@media(max-width:670px){#collection{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#catalogue{padding:18px 12px 56px}.return{font-size:13px;padding:10px 12px}#toolnav .toLabs{display:none}#collection a{padding:6px 5px 14px;border-radius:15px}#collection span{font-size:14px;padding:0 4px}.guideLink{font-size:13px;text-align:right}#categories{gap:5px;margin:18px 0}#categories button{font-size:12px;min-height:34px;padding:6px 10px}.catalogueTitle{margin:28px 0 12px}.catalogueTitle p{font-size:15px}.actions{gap:4px}header{padding:0 8px}.actions button{font-size:12px;padding:8px}.actions button svg{display:none}#print{display:none}}
+@media(max-width:370px){.return{font-size:12px;padding:9px}#toolnav{gap:0}.actions button{padding:7px 5px}}
+@media print{#catalogue{display:none!important}}
+</style></head><body>
+
+<section id="catalogue" hidden><div class="catalogueNav"><strong>Nexa Labs</strong><a class="guideLink" href="guide.html">Hundred Square guide ↗</a></div>
+<div class="catalogueTitle"><div><h1>All 35 maths tools</h1><p>Pick a tool to change the numbers, move the pieces or draw on it.</p></div>
+<label class="catsearch"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg><input id="findTool" type="search" placeholder="Search all 35 tools" aria-label="Search all 35 tools"></label></div>
+<div id="categories"></div><div id="collection"></div></section><header><div id="toolnav"><a class="return" href="#all">← All 35 tools</a></div><div class="actions">
+<button id="open" title="Reopen an SVG made here" data-icon="open">Open SVG</button><input id="file" type="file" accept=".svg" hidden>
+<button id="print" title="Print diagram" aria-label="Print diagram" data-icon="print"></button><button class="dark" id="save" data-icon="save">Save SVG</button></div></header>
+<div id="wrap"><aside><div class="search"><input id="search" type="search" placeholder="Find a diagram" aria-label="Search 35 diagrams"></div><div id="list"></div></aside>
+<main><div class="picker"><div class="select-wrap"><select id="mobile" aria-label="Choose a diagram"></select></div><button id="find" aria-label="Search diagrams" title="Search diagrams" data-icon="search" aria-expanded="false" aria-controls="mobileSearch"></button></div>
+<div id="mobileSearch" hidden><input id="filter" placeholder="Search all 35 diagrams" type="search" aria-label="Search all diagrams" autocomplete="off"><div id="matches"></div></div>
+<div class="row"><div><h1 id="title"></h1><p id="hint"></p></div><button id="reset" data-icon="reset" aria-label="Reset this diagram"><span>Reset</span></button></div>
+<div id="controls"></div><section class="board" aria-label="Whiteboard">
+<div class="tools"><div class="pair"><button id="move" data-icon="move">Explore</button><button id="pen" data-icon="pen">Pen</button><button id="erase" data-icon="erase" title="Erase a whole pen stroke" aria-label="Erase pen stroke"><span class="optional">Eraser</span></button></div><span class="sep"></span><div class="ink"></div>
+<div class="grow"></div><div class="pair"><button id="undo" title="Undo" aria-label="Undo" data-icon="undo"></button><button id="redo" title="Redo" aria-label="Redo" data-icon="redo"></button><button id="clear">Clear ink</button></div></div>
+<div id="stage" tabindex="0" aria-label="Interactive maths diagram"></div>
+<div class="foot"><span id="info" role="status"></span><div class="pair"><label id="labels"><input type="checkbox" id="hide">Hide labels</label><button id="pegs" hidden>Clear pegs</button><button id="rotate" hidden data-icon="rotate">Rotate</button><button id="flip" hidden>Flip</button><button id="roll" hidden>Roll dice</button><button id="full" data-icon="full" aria-label="Full screen" title="Full screen"></button></div></div>
+</section></main></div><div id="alert" role="status" hidden></div>
+<script>
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Nexa Education Ltd
+// Nexa maths diagrams. No dependencies. In a browser use NexaMaths.render(id, values).
+// In Node use const {models,render} = require('./nexa-maths.js'). All lengths are SVG units.
+// Example: render("bar-model", [5, 2]) gives five equal parts with two highlighted.
+// Each model exposes fields as [label, default, minimum, maximum, optional maximum-field index].
+// Optional state includes hideLabels, transparent, moves, marks, pegs and strokes.
+const NexaMaths = (() => {
+    const I = '#261936', L = '#c8f23d', P = '#dfd2f5', C = '#fff6dd', B = '#2365eb', R = '#ff7966', W = '#ffffff', S = '#efe9fa', A = '#86c9ff', G = '#99e4cf', colours = [L, P, A, R, C, G, '#ffc04f', '#a29bfe', '#f4a7ce', '#80c9e3'];
+    const n = (k, f) => Array.from({ length: k }, (_, i) => f(i)).join('');
+    const line = (x, y, X, Y, w = 4, c = I) => `<path d="M${x} ${y}L${X} ${Y}" fill="none" stroke="${c}" stroke-width="${w}"/>`;
+    const box = (x, y, w, h, c = W, r = 0, b = 4, s = I) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" rx="${r}" stroke="${s}" stroke-width="${b}"/>`;
+    const dot = (x, y, r, c, b = 4, s = I) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${s}" stroke-width="${b}"/>`;
+    const poly = (a, c, w = 4) => `<polygon points="${a.join(' ')}" fill="${c}" stroke-width="${w}"/>`;
+    const txt = (x, y, v, z = 27, c = I) => `<text x="${x}" y="${y}" text-anchor="middle" dy=".35em" font-family="Arial,sans-serif" font-size="${z}" font-weight="700" stroke="none" fill="${c}">${v}</text>`;
+    const g = (v, x = 0, y = 0, k = 1) => `<g transform="translate(${x} ${y}) scale(${k})">${v}</g>`;
+    const fit = (v, w, h, max = 1) => { let k = Math.min(800 / w, 435 / h, max); return g(v, 450 - w * k / 2, 270 - h * k / 2, k); };
+    let state = {}, seq = 0;
+    const piece = (s, key = 'p' + seq++) => { const [x, y, r, f] = state.moves?.[key] || [0, 0, 0, 1]; return `<g data-piece="${key}" transform="translate(${x} ${y})"><g style="transform-box:fill-box;transform-origin:center;transform:rotate(${r}deg) scaleX(${f})">${s}</g></g>`; };
+    const hit = (s, key) => `<g data-cell="${key}">${s}</g>`;
+    const marked = (key, d) => state.marks?.[key] ? !d : d;
+    const tile = (x, y, w, h, c, r = 8) => box(x, y + 6, w, h, I, r, 3) + box(x, y, w, h, c, r, 4);
+    const coin = (x, y, r, c) => dot(x, y + 4, r, I, 3) + dot(x, y, r, c, 3.5);
+    const models = [];
+    function add(id, name, group, fields, draw, hint = 'Drag the pieces to rearrange them.') {
+        models.push({ id, name, group, fields, draw, hint, defaults: fields.map(f => f[1]) });
+    }
+    const F = 'Fractions & ratio', N = 'Number & place value', D = 'Algebra & data', H = 'Shape & space', T = 'Counting & patterns';
+    const shade = 'Tap a part to change its colour.', pen = 'Use the pen to mark the diagram.';
+    add('bar-model', 'Bar model', F, [['Equal parts', 4, 1, 16], ['Shaded', 1, 0, 16, 0]], (a, b) => {
+        let w = 720 / a;
+        return '<path d="M90 181 Q96 154 130 154 H412 Q442 154 450 131 Q458 154 488 154 H770 Q804 154 810 181" fill="none" stroke-width="6"/>' +
+            box(102, 228, 720, 145, S, 9, 0) + n(a, i => { let x = 90 + w * i, k = marked(i, i < b); return hit(poly([[x, 345], [x + w, 345], [x + w + 10, 360], [x + 10, 360]], k ? '#99bf22' : '#e5d4bb', 4) + box(x, 208, w, 137, k ? L : C, 0, 5), i); }) + poly([[810, 208], [820, 223], [820, 360], [810, 345]], P, 4);
+    }, shade);
+    add('hundred-square', 'Hundred square', F, [['Shaded', 30, 0, 100]], a => box(236, 58, 444, 444, S, 20, 0) + box(228, 48, 444, 444, A, 19, 5) + box(237, 57, 426, 426, P, 12, 3) + n(100, i => hit(box(245 + i % 10 * 41, 65 + Math.floor(i / 10) * 41, 41, 41, marked(i, i < a) ? L : C, 0, 3), i)), shade);
+    function solid(a, b, h = 1, colour = B, layer = false) {
+        // Project integer lattice points onto three visible faces.
+        const pt = (i, j, z = 0) => [i * 30 + j * 10, j * 22 - z * 25 + 25 * h];
+        return n(a, i => n(b, j => poly([pt(i, j, h), pt(i + 1, j, h), pt(i + 1, j + 1, h), pt(i, j + 1, h)], colour, 2.8) + line(...pt(i + .12, j + .14, h), ...pt(i + .86, j + .14, h), 2.3, '#cdeaff'))) +
+            n(h, z => n(a, i => poly([pt(i, b, z), pt(i + 1, b, z), pt(i + 1, b, z + 1), pt(i, b, z + 1)], layer && z === 0 ? L : '#1653c6', 2.8)) + n(b, j => poly([pt(0, j, z), pt(0, j + 1, z), pt(0, j + 1, z + 1), pt(0, j, z + 1)], layer && z === 0 ? '#a7cc2b' : '#91caff', 2.8)));
+    }
+    add('dienes-blocks', 'Base ten blocks', N, [['Hundreds', 1, 0, 9], ['Tens', 2, 0, 10], ['Ones', 3, 0, 10]], (a, b, c) => {
+        let cols = a > 4 ? 3 : 2, left = a ? Math.min(a, cols) * 427 : 0, units = b ? b * 48 + 100 : 0, h = 245 + Math.max(0, Math.ceil(a / cols) - 1) * 290, w = left + units + (c ? Math.min(c, 3) * 60 : 0);
+        return fit(n(a, i => piece(g(solid(10, 10), 427 * (i % cols), 290 * Math.floor(i / cols)))) + n(b, i => piece(g(solid(1, 10), left + 48 * i, (h - 245) / 2))) + n(c, i => piece(g(solid(1, 1), left + units + 60 * (i % 3), h / 2 - 24 + Math.floor(i / 3) * 60 - (Math.ceil(c / 3) - 1) * 30))), w || 1, h, 1.18);
+    });
+
+    add('number-line', 'Number line', N, [['Start',-5,-100,100],['Step',1,1,25],['Intervals',10,2,12]],(a,b,c)=>{
+        const step=744/c, y=257;
+        const axis=line(43,y,857,y,5)+poly([[30,y],[55,y-12],[55,y+12]],I,2)+poly([[870,y],[845,y-12],[845,y+12]],I,2);
+        return axis+n(c+1,i=>{
+            const x=78+i*step,value=a+i*b,colour=value===0?L:W;
+            const key='1-'+i,selected=marked(key,false),size=Math.min(33,Math.floor(step*1.46/Math.max(2,String(value).length)));
+            const mark=hit(dot(x,y,27,'transparent',0)+line(x,y-18,x,y+18,4)+dot(x,y,selected?14:9,selected?R:colour,3.4)
+                +(selected?poly([[x-13,206],[x+13,206],[x,226]],R,3):''),key);
+            return mark+hit(box(x-29,y+28,58,63,'transparent',0,0)+txt(x,y+60,marked(i,false)?'?':value,size),i);
+        });
+    },'Tap points to mark them. Tap a number to hide or reveal it.');
+    add('double-number-line', 'Double number line', F, [['Steps', 5, 1, 10], ['Top step', 20, 1, 50], ['Bottom step', 8, 1, 50]], (a, b, c) => n(2, r => { let y = 186 + r * 160; return line(90, y, 810, y, 5) + n(a + 1, i => { let x = 90 + 720 * i / a; return (r === 0 ? line(x, 186, x, 346, 2, P) : '') + line(x, y - 13, x, y + 13, 5) + dot(x, y, 8, i === a ? L : W, 3) + txt(x, y + (r ? 51 : -51), i * (r ? c : b), a > 8 ? 22 : 28); }); }), pen);
+    add('ratio-table', 'Ratio table', F, [['Top value', 2, 1, 50], ['Bottom value', 5, 1, 50], ['Columns', 4, 2, 8]], (a, b, c) => { let w = Math.min(170, 740 / c); return fit(n(2, r => n(c, i => hit(box(i * w, r * 100, w, 100, marked(i + '-' + r, !i) ? L : C) + txt(i * w + w / 2, r * 100 + 50, (i + 1) * (r ? b : a), 34), i + '-' + r))), w * c, 200); }, shade);
+    add('part-whole-model', 'Part-whole model', F, [['Left part', 7, 0, 500], ['Right part', 5, 0, 500], ['Hide whole', 0, 0, 1]], (a, b, c) => line(450, 148, 290, 390, 6) + line(450, 148, 610, 390, 6) + coin(450, 148, 95, L) + txt(450, 148, c ? '?' : a + b, 47) + n(2, i => coin(290 + i * 320, 390, 85, i ? C : P) + txt(290 + i * 320, 390, i ? b : a, 42)), pen);
+    add('fraction-wall', 'Fraction wall', F, [['Rows', 8, 2, 12], ['Labels', 1, 0, 1]], (a, b) => { let h = 420 / a; return n(a, j => n(j + 1, i => { let w = 760 / (j + 1), x = 70 + w * i, y = 60 + h * j, k = j + '-' + i; return hit(box(x, y, w, h, marked(k, 2 * (i + 1) <= j + 1 && (j + 1) % 2 === 0) ? L : j % 2 ? C : P, 0, 3) + (b ? txt(x + w / 2, y + h / 2, j ? '1/' + (j + 1) : 1, Math.min(h * .54, 25)) : ''), k); })); }, shade);
+    function digits(a) { return [Math.floor(a / 100), Math.floor(a / 10) % 10, a % 10]; }
+    add('place-value-counters', 'Place value counters', N, [['Number', 243, 0, 999]], a => n(3, j => { let x = 76 + j * 252, v = [100, 10, 1][j]; return box(x, 56, 244, 424, j % 2 ? '#faf8ff' : '#fffaf0', 14, 3) + txt(x + 122, 105, ['Hundreds', 'Tens', 'Ones'][j], 28) + line(x, 149, x + 244, 149, 3) + n(digits(a)[j], i => { let X = x + 50 + i % 3 * 72, Y = 209 + Math.floor(i / 3) * 97; return piece(coin(X, Y, 31, [P, A, L][j]) + txt(X, Y, v, 21)); }); }));
+    add('place-value-cards', 'Place value cards', N, [['Number', 372, 0, 999], ['Stack', 0, 0, 1]], (a, b) => n(3, i => { let x = 255 + 122 * i, y = b ? 209 : 63 + 145 * i, w = 390 - 122 * i; return piece(poly([[x, y], [x + w - 25, y], [x + w, y + 58], [x + w - 25, y + 116], [x, y + 116]], [P, A, L][i]) + n(3 - i, j => txt(x + 62 + 122 * j, y + 58, j ? 0 : digits(a)[i], 64))); }));
+    // The faces and rims share a light source. The labels stay solid for contrast.
+    function metals() {
+        const ramps = {
+            gold: ['#e39c23','#ffce4c','#fff4af','#ffde66','#f4b528','#bf7417'],
+            silver: ['#8895ad','#d0d9e6','#ffffff','#e6edf7','#c0cada','#8693aa'],
+            copper: ['#b8572e','#ed9057','#ffdbb2','#ffb57d','#e4824b','#a14c29']
+        };
+        return '<defs>' + Object.entries(ramps).map(([name, stops]) =>
+            '<linearGradient id="nexa-metal-'+name+'" x1="12%" y1="0%" x2="83%" y2="100%">' +
+            stops.map((c,i)=>'<stop offset="'+[0,23,36,49,75,100][i]+'%" stop-color="'+c+'"/>').join('') +
+            '</linearGradient>').join('') + '</defs>';
+    }
+    function money(v, x, y) {
+        const r = ({200:28.4,100:23.43,50:27.3,20:21.4,10:24.5,5:18,2:25.9,1:20.3})[v]*2.42;
+        const metal = v>=100?'gold':v<5?'copper':'silver';
+        const edge = {gold:'#c08212',silver:'#8793ac',copper:'#af532f'}[metal];
+        const fill = k=>'url(#nexa-metal-'+k+')';
+        const sides = v===100?12:[20,50].includes(v)?7:0;
+        function face(radius, paint, width, stroke=I) {
+            if (!sides) return dot(0,0,radius,paint,width,stroke);
+            const vertices = Array.from({length:sides},(_,i)=>{
+                const t = 2*Math.PI*(i+(sides===12 ? .5 : 0))/sides;
+                return [radius*Math.sin(t),-radius*Math.cos(t)].map(u=>+u.toFixed(2)).join(' ');
+            });
+            const cmd = sides===7?' A '+(radius*1.95).toFixed(2)+' '+(radius*1.95).toFixed(2)+' 0 0 1 ':' L ';
+            return '<path d="M '+vertices[0]+cmd+vertices.slice(1).concat(vertices[0]).join(cmd)+' Z" fill="'+paint+'" stroke="'+stroke+'" stroke-width="'+width+'"/>';
+        }
+        const rim = g(face(r,edge,4.5),0,7)+face(r,fill(metal),4.5);
+        const ring = v>=100?dot(0,0,r*.687,fill('silver'),2.8):face(r-7,'none',2,edge);
+        const glint = '<path d="M '+(-.81*r)+' '+(-.24*r)+' Q '+(-.68*r)+' '+(-.72*r)+' '+(-.23*r)+' '+(-.82*r)+'" fill="none" stroke="#fff" stroke-opacity=".82" stroke-width="3.3"/>';
+        const label = v>=100?'£'+v/100:v+'p';
+        return piece(g(g(face(r,S,0),4,12)+rim+ring+glint+txt(0,-1,label,Math.round(Math.min(40,r*(label.length===3 ? .60 : .73)))),x,y));
+    }
+    add('coins', 'Coins', N, [['Pounds',3,0,9],['Pence',88,0,99]], (pounds,pence)=>{
+        const coins=[];
+        let left=pounds*100+pence;
+        for(const value of [200,100,50,20,10,5,2,1]) {
+            while(left>=value){coins.push(value);left-=value;}
+        }
+        const cols=coins.length<=8?Math.min(4,coins.length):5;
+        if (!cols) return '';
+        const rows=Math.ceil(coins.length/cols);
+        const faces=coins.map((v,i)=>{
+            const row=Math.floor(i/cols), count=Math.min(cols,coins.length-row*cols);
+            return money(v,85+170*(i%cols+(cols-count)/2),80+row*174);
+        }).join('');
+        return metals()+fit(faces,170*cols,174*rows,1.3);
+    });
+    add('counters', 'Counters', T, [['Rows', 3, 1, 10], ['Columns', 4, 1, 12]], (a, b) => fit(n(a * b, i => piece(coin(40 + i % b * 84, 40 + Math.floor(i / b) * 84, 34, i < b ? L : A))), b * 84, a * 84, 1.35));
+    for (const directed of [false, true])
+        add(directed ? 'directed-counters' : 'two-colour-counters', directed ? 'Directed counters' : 'Two-colour counters', directed ? D : T, [[directed ? 'Positive' : 'Blue', 5, 0, 15], [directed ? 'Negative' : 'Coral', 3, 0, 15]], (a, b) => { let m = Math.min(8, Math.max(a, b)), rows = Math.ceil(a / 8); return fit(n(2, j => n(j ? b : a, i => { let x = 49 + i % 8 * 100, y = 49 + (Math.floor(i / 8) + rows * j) * 100; return piece(coin(x, y, 42, (directed ? j : marked('p' + seq, !!j)) ? R : A) + (directed ? txt(x, y, j ? '−' : '+', 48) : '')); })), m * 100 || 1, (rows + Math.ceil(b / 8)) * 100 || 1, 1.2); });
+    // Preserve a common baseline and unit width across all the rod lengths.
+    add('counting-stick', 'Counting stick', T, [['Start',0,-100,100],['Step',5,1,50],['Intervals',10,2,12]], (a,b,c)=>{
+        const w=780/c, x0=54, y=198, h=100;
+        const active=state.marks?.['0-0'] ? -1 : Math.min(3,c-1);
+        const chosen=Object.keys(state.marks||{}).find(k=>k.startsWith('1-')&&state.marks[k]);
+        const focus=chosen?Number(chosen.slice(2)):active;
+        const stick=n(c,i=>{
+            const x=x0+i*w, lit=i===focus;
+            const colour=lit?L:i%2?C:'#dac9f7', edge=lit?'#92ba20':i%2?'#e6c890':'#a78adc';
+            return hit(poly([[x,y+h],[x+w,y+h],[x+w+10,y+h+13],[x+10,y+h+13]],edge,4.5)+
+                box(x,y,w,h,colour,0,5)+line(x+7,y+8,x+w-7,y+8,3,'#ffffffaa'),'1-'+i);
+        });
+        const labels=n(c+1,i=>{
+            const x=x0+w*i, v=a+b*i;
+            return hit(box(x-Math.min(45,w*.38),319,Math.min(90,w*.76),62,'transparent',0,0)+
+                line(x,y+h+18,x,y+h+31,4.5)+txt(x,362,marked(i,false)?'?':v,Math.min(36,Math.floor(w*1.39/Math.max(2,String(v).length)))),i);
+        });
+        return box(x0+8,y+18,794,h+8,S,8,0)+stick+
+            poly([[834,y],[844,y+13],[844,y+h+13],[834,y+h]],'#ad94dc',4.5)+labels;
+    },'Tap a section to highlight it. Tap a number to hide or reveal it.');
+    add('cuisenaire-rods','Cuisenaire rods',N,[['Longest rod',10,1,10],['Show units',0,0,1]],(a,b)=>{
+        const faces=[W,'#ff435c','#b8f43e','#ff45c8','#ffe132','#009875','#382e48','#b97748','#345dff','#ff8530'];
+        const edges=['#d4cce6','#d4234c','#81bf1f','#cb209e','#e9a620','#096955','#181424','#905330','#1748b3','#da6124'];
+        const unit=73, h=35, pitch=54;
+        return fit(n(a,i=>{
+            const w=(i+1)*unit,side=edges[i];
+            const body=poly([[0,h],[w,h],[w+9,h+9],[9,h+9]],side,4.3)+
+                poly([[w,0],[w+9,9],[w+9,h+9],[w,h]],side,4.3)+
+                box(0,0,w,h,faces[i],1,4.5)+line(6,6,w-6,6,3,'#ffffff66');
+            const divisions=b?n(i,j=>line((j+1)*unit,0,(j+1)*unit,h,2.4,i===6?W:I)):'';
+            return piece(g(body+divisions,0,i*pitch));
+        }),unit*a+9,a*pitch-10,1.45);
+    });
+    const pip = [[0, 0], [-1, -1], [1, 1], [1, -1], [-1, 1], [-1, 0], [1, 0]];
+    const spots = (v, x, y, u, r, c = I) => [[], [0], [1, 2], [1, 0, 2], [1, 2, 3, 4], [1, 2, 3, 4, 0], [1, 2, 3, 4, 5, 6]][v].map(i => dot(x + u * pip[i][0], y + u * pip[i][1], r, c, 0)).join('');
+    add('dice', 'Dice', T, [['First die', 3, 1, 6], ['Second die', 5, 1, 6]], (a, b) => n(2, i => piece(tile(210 + i * 265, 163, 215, 215, i ? P : L, 32) + spots(i ? b : a, 318 + i * 265, 270, 62, 19))));
+    add('place-value-dice', 'Place value dice', N, [['Hundreds', 4, 0, 9], ['Tens', 2, 0, 9], ['Ones', 7, 0, 9]], (...v) => n(3, i => piece(tile(107 + i * 239, 165, 208, 208, [P, A, L][i], 35) + txt(211 + i * 239, 269, v[i] * 10 ** (2 - i), 60))));
+    add('dominoes', 'Dominoes', T, [['Left', 4, 0, 6], ['Right', 6, 0, 6]], (a, b) => piece(tile(168, 129, 564, 282, C, 30) + line(450, 148, 450, 392, 5) + spots(a, 309, 270, 79, 23) + spots(b, 591, 270, 79, 23)));
+    for (const hungarian of [false, true])
+        add(hungarian ? 'hungarian-frame' : 'ten-frame', hungarian ? 'Hungarian frame' : 'Ten frame', T, [['Counters', 7, 0, 10]], a => hungarian ?
+            box(151, 120, 598, 300, C, 15) + line(450, 120, 450, 420) + n(10, i => { let [x, y] = pip[[1, 3, 0, 4, 2][i % 5]]; return hit(dot(300 + 300 * Math.floor(i / 5) + 88 * x, 270 + 88 * y, 37, marked(i, i < a) ? (i < 5 ? L : A) : W), i); }) :
+            n(10, i => { let x = 100 + 140 * (i % 5), y = 130 + 140 * Math.floor(i / 5); return hit(box(x, y, 140, 140, C) + (marked(i, i < a) ? coin(x + 70, y + 70, 49, i < 5 ? L : A) : ''), i); }), 'Tap a space to add or remove a counter.');
+    add('number-frames', 'Number frames', T, [['First', 7, 1, 10], ['Second', 3, 1, 10]], (a, b) => { let w = Math.ceil(a / 2) * 92; return fit(n(2, j => { let v = j ? b : a, d = Math.floor(v / 2) * 92, e = Math.ceil(v / 2) * 92; return piece(g(poly([[0, 0], [e, 0], [e, 92], [d, 92], [d, 184], [0, 184]], j ? L : A) + n(v, i => dot(46 + 92 * Math.floor(i / 2), 46 + i % 2 * 92, 30, W, 3)), j ? w + 58 : 0, 0)); }), w + 58 + Math.ceil(b / 2) * 92, 184, 1.3); });
+    add('rekenrek', 'Rekenrek', T, [['Top left', 7, 0, 10], ['Bottom left', 3, 0, 10]], (a, b) => box(48, 114, 804, 312, C, 24, 5) + box(82, 143, 736, 254, W, 12) + n(2, j => { let y = 211 + j * 118; return line(82, y, 818, y, 7) + n(10, i => hit(dot(119 + i * 52 + (i < (j ? b : a) ? 0 : 194), y, 25, i < 5 ? R : C, 3), j + '-' + i)); }), 'Tap a bead to slide it and its neighbours.');
+    add('unit-box', 'Unit box', H, [['Across', 4, 1, 10], ['Deep', 3, 1, 10], ['High', 2, 1, 10]], (a, b, c) => fit(solid(a, b, c, c === 1 ? L : B, true), a * 30 + b * 10, b * 22 + c * 25, 3), pen);
+    for (const discs of [false, true])
+        add(discs ? 'algebra-discs' : 'algebra-tiles', discs ? 'Algebra discs' : 'Algebra tiles', D, [['x²', 1, 0, 4], ['x', 3, 0, 8], ['Units', 4, 0, 9]], (a, b, c) => {
+            if (discs)
+                return fit(n(3, j => n([a, b, c][j], i => { let x = 45 + i * 93, y = 50 + 116 * j; return piece(coin(x, y, 40, [P, A, L][j]) + txt(x, y, ['x²', 'x', '1'][j], 31)); })), 93 * Math.max(1, a, b, c), 332, 1.2);
+            let x = a ? Math.min(2, a) * 165 : 0, y = x + b * 39 + (b ? 24 : 0);
+            return fit(n(a, i => piece(box(i % 2 * 165, 165 * Math.floor(i / 2), 150, 150, P, 3) + txt(i % 2 * 165 + 75, 165 * Math.floor(i / 2) + 75, 'x²', 35))) + n(b, i => piece(box(x + i * 39, 0, 30, 150, A, 3, 3) + txt(x + i * 39 + 15, 75, 'x', 21))) + n(c, i => piece(box(y + i % 3 * 39, 39 * Math.floor(i / 3), 30, 30, L, 3, 3) + txt(y + i % 3 * 39 + 15, 15 + 39 * Math.floor(i / 3), 1, 18))), y + (c ? 117 : 0) || 1, a > 2 ? 315 : 150, 1.45);
+        });
+    add('equation-solver', 'Equation solver', D, [['Number of x', 2, 1, 5], ['Add', 3, 0, 12], ['Value of x', 4, 1, 12], ['Reveal', 0, 0, 1]], (a, b, c, d) => { let w = a * 53 + (b ? 83 : 0); return poly([[450, 277], [375, 450], [525, 450]], P) + line(125, 277, 775, 277, 12) + dot(450, 277, 17, L) + n(2, i => box(97 + 400 * i, 249, 306, 27, C, 9)) + n(a, i => tile(250 - w / 2 + 53 * i, 174, 46, 66, A, 6) + txt(273 - w / 2 + 53 * i, 207, d ? c : 'x', 25)) + (b ? txt(250 + w / 2 - 42, 208, '+ ' + b, 26) : '') + coin(650, 190, 52, L) + txt(650, 190, a * c + b, 34) + txt(450, 92, (a === 1 ? '' : a) + 'x' + (b ? ' + ' + b : '') + ' = ' + (a * c + b), 38); }, 'Change the equation, then reveal the value of x.');
+    add('average-and-range-tiles', 'Average and range tiles', D, [['A', 2, 0, 10], ['B', 6, 0, 10], ['C', 4, 0, 10], ['D', 8, 0, 10]], (...v) => { let mean = v.reduce((x, y) => x + y) / 4; return line(129, 416, 771, 416, 5) + n(4, i => n(v[i], j => piece(box(177 + 151 * i, 382 - j * 34, 93, 34, [A, P, L, R][i], 3, 3))) + txt(224 + i * 151, 453, v[i], 23)) + `<path d="M114 ${416 - 34 * mean} h672" fill="none" stroke="#6035c1" stroke-width="5" stroke-dasharray="10 8"/>` + txt(450, 502, 'Mean ' + mean + '      ·      Range ' + (Math.max(...v) - Math.min(...v)), 24); }, 'Move the tiles to level the stacks. The dashed line marks the original mean.');
+    add('prime-factor-tiles', 'Prime factor tiles', D, [['First number', 24, 2, 120], ['Second number', 36, 2, 120]], (a, b) => n(2, j => { let v = j ? b : a, f = []; for (let i = 2; i <= v; i++)
+        while (v % i === 0) {
+            f.push(i);
+            v /= i;
+        } let y = 182 + j * 175; return txt(118, y, (j ? b : a) + ' =', 31) + n(f.length, i => piece(tile(198 + 113 * i, y - 44, 84, 88, colours[[2, 3, 5, 7].indexOf(f[i])] || C, 12) + txt(240 + 113 * i, y, f[i], 31)) + (i ? txt(183 + 113 * i, y, '×', 22) : '')); }));
+    for (const axes of [true, false])
+        add(axes ? 'coordinate-pegboard' : 'geoboard', axes ? 'Coordinate pegboard' : 'Geoboard', H, [['Intervals', 8, 4, 10]], a => {
+            let d = 420 / a, start = axes ? Math.floor(a / 2) : 0, pt = k => [240 + k % (a + 1) * d, 480 - Math.floor(k / (a + 1)) * d], ps = state.pegs ?? [a + 2, 2 * a, (a - 1) * (a + 1) + Math.ceil(a / 2)];
+            return box(216, 36, 468, 468, '#f8f5fd', 16, 3) + n(a + 1, i => line(240 + i * d, 60, 240 + i * d, 480, i === start && axes ? 3 : 1.7, i === start && axes ? I : P) + line(240, 480 - i * d, 660, 480 - i * d, i === start && axes ? 3 : 1.7, i === start && axes ? I : P) + (axes ? txt(240 + i * d, 524, i - start, 18) + txt(193, 480 - i * d, i - start, 18) : '')) + (axes ? txt(702, 480 - start * d, 'x', 24) + txt(240 + start * d, 18, 'y', 24) : '') + (ps.length > 2 ? poly(ps.map(pt), '#c8f23d99') : ps.length === 2 ? line(...pt(ps[0]), ...pt(ps[1]), 5) : '') + n((a + 1) ** 2, i => hit(dot(...pt(i), 15, 'transparent', 0) + dot(...pt(i), ps.includes(i) ? 8 : 4.5, ps.includes(i) ? R : I, 2), i));
+        }, 'Tap pegs in order to build a shape. Tap a selected peg to remove it.');
+    add('pentominoes', 'Pentominoes', H, [['Pieces', 12, 1, 12]], a => {
+        // One representative of each free pentomino.
+        const forms = ['.##/##./.#.', '#####', '#./#./#./##', '##/##/#.', '##../.###', '###/.#./.#.', '#.#/###', '#../#../###', '#../##./.##', '.#./###/.#.', '.#../####', '##./.#./.##'];
+        return n(a, i => { let rows = forms[i].split('/'); return piece(g(rows.map((row, j) => [...row].map((v, k) => v === '#' ? box(k * 32, j * 32, 32, 32, colours[i % 10], 0, 2.8) : '').join('')).join(''), 145 + i % 4 * 202 - rows[0].length * 16, 111 + Math.floor(i / 4) * 155 - rows.length * 16)); });
+    });
+    add('tangrams', 'Tangrams', H, [['Spread', 0, 0, 1]], a => {
+        const shapes = [[[0, 0], [4, 0], [2, 2]], [[0, 0], [2, 2], [0, 4]], [[4, 2], [4, 4], [2, 4]], [[2, 2], [3, 1], [3, 3]], [[0, 4], [1, 3], [2, 4]], [[1, 3], [2, 2], [3, 3], [2, 4]], [[4, 0], [4, 2], [3, 3], [3, 1]]];
+        return n(7, i => { let [x, y] = [[0, -42], [-88, 0], [65, 48], [12, -3], [-57, 58], [0, 38], [94, -20]][i]; return piece(poly(shapes[i].map(([u, v]) => [450 + (u - 2) * (a ? 78 : 105) + a * x, 270 + (v - 2) * (a ? 78 : 105) + a * y]), colours[i])); });
+    });
+    add('pattern-blocks', 'Pattern blocks', H, [['Sets', 1, 1, 2]], a => {
+        let h = Math.sqrt(3) * 50;
+        let shapes = [[[50, 0], [150, 0], [200, h], [150, 2 * h], [50, 2 * h], [0, h]], [[0, h], [50, 0], [150, 0], [200, h]], [[0, h], [50, 0], [150, 0], [100, h]], [[0, h], [50, 0], [100, h]], [[0, 0], [100, 0], [100, 100], [0, 100]], [[0, 50], [86.603, 0], [186.603, 0], [100, 50]]];
+        return fit(n(a, j => n(6, i => piece(g(poly(shapes[i], colours[i]), [0, 254, 498, 50, 304, 489][i], j * 380 + [0, 38, 38, 226, 220, 245][i])))), 680, a * 380 - 40, 1.15);
+    });
+    add('tak-tiles', 'Tak-Tiles', D, [['x length', 5, 2, 8], ['y length', 3, 1, 6], ['Separate', 1, 0, 1], ['Dot patterns', 0, 0, 1]], (a, b, c, patterns) => { if (patterns)
+        return n(9, i => piece(g(tile(0, 0, 129, 129, C, 12) + n(i + 1, k => dot(28 + 36 * (k % 3), 28 + 36 * Math.floor(k / 3), 10, I, 0)), 239 + i % 3 * 147, 55 + Math.floor(i / 3) * 146))); let x = a * 36, y = b * 36, gap = c * 20; return fit(n(4, i => { let w = i % 2 ? y : x, h = i > 1 ? y : x, X = i % 2 * (x + gap), Y = (i > 1 ? x + gap : 0); return piece(box(X, Y, w, h, [P, A, A, L][i]) + txt(X + w / 2, Y + h / 2, ['x²', 'xy', 'xy', 'y²'][i], Math.min(32, w * .55, h * .55))); }), x + y + gap, x + y + gap, 1.4); }, 'Join the four areas to make a square with side length x + y.');
+    function render(id, values, options = {}) {
+        let m = models.find(m => m.id === id);
+        if (!m)
+            throw Error('Unknown diagram');
+        let v = [];
+        m.fields.forEach(([k, d, min, max, link], i) => { let value = values?.[i]; v.push(Math.max(min, Math.min(link == null ? max : v[link], Number.isFinite(value) ? Math.round(value) : d))); });
+        state = options;
+        seq = 0;
+        let body = m.draw(...v);
+        if (options.hideLabels)
+            body = body.replace(/<text [^>]+>[^<]*<\/text>/g, '');
+        let paths = (state.strokes || []).map(({ colour, points }) => `<path stroke="${[I, B, '#bc2451', '#00816b'].includes(colour) ? colour : I}" stroke-width="5" fill="none" d="M${points.map(([x, y]) => [+x, +y].join(' ')).join(' L')} l.01 .01"/>`).join('');
+        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 540" width="900" height="540" role="img" aria-label="${m.name.replaceAll('&', '&amp;')}" stroke="${I}" stroke-linecap="round" stroke-linejoin="round"><title>${m.name}</title><metadata>Nexa Labs © 2026 Nexa Education Ltd. Original diagram licensed under CC BY-SA 4.0. https://creativecommons.org/licenses/by-sa/4.0/ Source https://github.com/Nexa-Education/nexa-labs</metadata>${options.transparent ? '' : box(0, 0, 900, 540, W, 0, 0)}<g id="diagram">${body}</g><g id="annotations">${paths}</g></svg>`;
+    }
+    return { models, render };
+})();
+if (typeof module !== 'undefined')
+    module.exports = NexaMaths;
+
+const { models, render } = NexaMaths;
+const $ = q => document.querySelector(q), all = q => [...document.querySelectorAll(q)];
+const icons = { open: 'M3 18V5h6l3 3h9v4M3 19l3-8h16l-3 8z', print: 'M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17 11h1', save: 'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5', move: 'M5 3l15 9-7 1-3 7z', pen: 'M4 16 17 3l4 4-13 13-5 1zM14 6l4 4', erase: 'M3 14 14 3l7 7-10 10H9zM8 9l7 7M11 20h10', reset: 'M3 4v6h6M3 10a9 9 0 1 1 2 8', undo: 'M8 5 3 10l5 5M4 10h10q7 0 7 8', redo: 'M16 5l5 5-5 5m4-5H10q-7 0-7 8', rotate: 'M16 3h5v5M21 4l-4 4a8 8 0 1 0 2 9', full: 'M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6', search: 'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0M15 15l6 6' };
+const icon = id => '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="' + icons[id] + '"/></svg>';
+all('[data-icon]').forEach(b => b.insertAdjacentHTML('afterbegin', icon(b.dataset.icon)));
+$('.search').insertAdjacentHTML('beforeend','<button id="searchAction" aria-label="Search diagrams" title="Search diagrams">'+icon('search')+'</button>');
+$('#searchAction').onclick=()=>{$('#search').focus();$('#search').select()};
+const stage = $('#stage'), groups = [...new Set(models.map(m => m.group))], memory = new Map();
+let m, entry, s, mode = 'move', colour = '#261936', gesture = null, selected = null, timer;
+function note(t) { $('#alert').textContent = t; $('#alert').hidden = false; clearTimeout(timer); timer = setTimeout(() => $('#alert').hidden = true, 2900); }
+const fresh = m => ({ v: [...m.defaults], moves: {}, marks: {}, strokes: [], pegs: null, hideLabels: false });
+function historyStep() { entry.past.push(structuredClone(s)); if (entry.past.length > 60)
+    entry.past.shift(); entry.future = []; }
+function restore(past, future) { if (!past.length)
+    return; future.push(s); entry.now = s = past.pop(); selected = null; paint(); }
+function choose(id) { if (gesture)
+    return; m = models.find(x => x.id === id) || models[0]; if (!memory.has(m.id))
+    memory.set(m.id, { now: fresh(m), past: [], future: [] }); entry = memory.get(m.id); s = entry.now; selected = null; $('#title').textContent = m.name; $('#mobile').value = m.id; if($('#catalogue').hidden && location.hash.slice(1)!==m.id) history.replaceState(null,'','#'+m.id); document.title = m.name + ' · Nexa'; all('#list button').forEach(b => b.setAttribute('aria-current', b.dataset.id === m.id)); setMode('move'); paint(); }
+function populate() {
+    let q = $('#search').value.trim().toLowerCase();
+    $('#list').replaceChildren();
+    let count = 0;
+    for (let group of groups) {
+        let items = models.filter(x => x.group === group && [x.name, x.group, x.id, x.id === 'dienes-blocks' ? 'dienes base 10 place value' : '', x.id === 'equation-solver' ? 'balance' : ''].join(' ').toLowerCase().includes(q));
+        if (!items.length)
+            continue;
+        let h = document.createElement('h2');
+        h.textContent = group;
+        $('#list').append(h);
+        for (let item of items) {
+            let b = document.createElement('button');
+            b.dataset.id = item.id;
+            b.innerHTML = render(item.id).replaceAll('nexa-metal-', 'thumb-metal-').replaceAll('id="diagram"', '').replaceAll('id="annotations"', '').replace('role="img"', 'aria-hidden="true"') + '<span>' + item.name + '</span>';
+            b.onclick = () => choose(item.id);
+            b.setAttribute('aria-current', item === m);
+            $('#list').append(b);
+            count++;
+        }
+    }
+    if (!count)
+        $('#list').textContent = 'No diagrams found. Try a shorter search.';
+}
+for (let group of groups) {
+    let opt = document.createElement('optgroup');
+    opt.label = group;
+    models.filter(x => x.group === group).forEach(x => opt.append(new Option(x.name, x.id)));
+    $('#mobile').append(opt);
+}
+$('#search').oninput = populate;
+$('#search').onkeydown=e=>{if(e.key==='Enter')$('#list button')?.click()};
+function closeSearch(){
+    $('#find').setAttribute('aria-expanded','false');
+    $('#mobileSearch').hidden=true;
+}
+function filterDiagrams(){
+    const q=$('#filter').value.toLowerCase().trim();
+    const list=$('#matches');
+    list.replaceChildren();
+    for(const item of models){
+        const extra=item.id==='dienes-blocks'?'dienes base 10 place value':item.id==='equation-solver'?'balance':'';
+        if(![item.name,item.group,item.id,extra].join(' ').toLowerCase().includes(q))continue;
+        const btn=document.createElement('button');
+        btn.textContent=item.name;
+        btn.onclick=()=>{choose(item.id);closeSearch();$('#mobile').focus({preventScroll:true})};
+        list.append(btn);
+    }
+    if(!list.childElementCount)list.textContent='No diagrams found. Try a shorter search.';
+    list.scrollTop=0;
+}
+$('#find').onclick=()=>{
+    if(!$('#mobileSearch').hidden){closeSearch();return}
+    $('#mobileSearch').hidden=false;
+    $('#find').setAttribute('aria-expanded','true');
+    $('#filter').value='';filterDiagrams();$('#filter').focus({preventScroll:true});
+};
+$('#filter').oninput=filterDiagrams;
+$('#filter').onkeydown=e=>{if(e.key==='Enter')$('#matches button')?.click();if(e.key==='ArrowDown'){e.preventDefault();$('#matches button')?.focus()}};
+$('#mobileSearch').onkeydown=e=>{
+    if(e.key==='Escape'){e.stopPropagation();closeSearch();$('#find').focus()}
+    if(e.target.tagName==='BUTTON'&&['ArrowDown','ArrowUp'].includes(e.key)){
+        e.preventDefault();(e.key==='ArrowDown'?e.target.nextElementSibling:e.target.previousElementSibling||$('#filter'))?.focus();
+    }
+};
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#mobileSearch,#find'))closeSearch()});
+window.addEventListener('resize',()=>{if(innerWidth>900)closeSearch()});
+$('#mobile').onchange = e => choose(e.target.value);
+const penColours = ['#261936', '#2365eb', '#bc2451', '#00816b'];
+penColours.forEach((v, i) => { let b = document.createElement('button'); b.innerHTML = '<i style="--c:' + v + '"></i>'; b.title = ['Ink', 'Blue', 'Berry', 'Teal'][i]; b.setAttribute('aria-label', b.title + ' pen'); b.onclick = () => { colour = v; setMode('pen'); }; $('.ink').append(b); });
+function setMode(k) { mode = k; stage.dataset.mode = k; for (let t of ['move', 'pen', 'erase'])
+    $('#' + t).setAttribute('aria-pressed', t === k); all('.ink button').forEach((b, i) => b.setAttribute('aria-pressed', k === 'pen' && colour === penColours[i])); $('#hint').textContent = k === 'pen' ? 'Draw anywhere with a pen, finger or mouse.' : k === 'erase' ? 'Touch a pen stroke to remove it.' : (m.id === 'tak-tiles' && s.v[3] ? 'Move the tiles to compare numbers.' : m.hint); }
+for (let t of ['move', 'pen', 'erase'])
+    $('#' + t).onclick = () => setMode(t);
+function limit(i) { let f = m.fields[i]; return f[4] == null ? f[3] : s.v[f[4]]; }
+function adjust(i, v) {
+    if (!Number.isFinite(v)) {
+        controls();
+        return;
+    }
+    let next = Math.max(m.fields[i][2], Math.min(limit(i), Math.round(v)));
+    if (next === s.v[i]) {
+        controls();
+        return;
+    }
+    historyStep();
+    s.v[i] = next;
+    s.v.forEach((v, j) => s.v[j] = Math.min(v, limit(j)));
+    s.marks = {};
+    s.moves = {};
+    selected = null;
+    s.pegs = null;
+    paint();
+}
+function controls() {
+    $('#controls').replaceChildren();
+    m.fields.forEach(([label, d, min, max], i) => {
+        let f = document.createElement('div');
+        f.className = 'field';
+        let name = document.createElement('label');
+        name.htmlFor = 'value' + i;
+        name.textContent = label;
+        f.append(name);
+        if (max === 1 && min === 0) {
+            let select = document.createElement('select');
+            select.add(new Option('No', 0));
+            select.add(new Option('Yes', 1));
+            select.value = s.v[i];
+            select.id = name.htmlFor;
+            select.onchange = () => adjust(i, +select.value);
+            f.append(select);
+        }
+        else {
+            let step = document.createElement('div');
+            step.className = 'step';
+            step.innerHTML = '<button aria-label="Decrease ' + label + '">−</button><input type="number" id="' + name.htmlFor + '" min="' + min + '" max="' + limit(i) + '" value="' + s.v[i] + '"><button aria-label="Increase ' + label + '">+</button>';
+            let [less, input, more] = step.children;
+            less.disabled = s.v[i] <= min;
+            more.disabled = s.v[i] >= limit(i);
+            less.onclick = () => adjust(i, s.v[i] - 1);
+            more.onclick = () => adjust(i, s.v[i] + 1);
+            input.onchange = () => adjust(i, input.valueAsNumber);
+            input.onkeydown = e => { if (e.key === 'Enter')
+                input.blur(); };
+            f.append(step);
+        }
+        $('#controls').append(f);
+    });
+}
+function refresh() {
+    $('#undo').disabled = !entry.past.length;
+    $('#redo').disabled = !entry.future.length;
+    $('#clear').disabled = !s.strokes.length;
+    $('#labels').hidden = !s.hideLabels && !stage.querySelector('text');
+    $('#hide').checked = s.hideLabels;
+    let movable = !!stage.querySelector('[data-piece]');
+    $('#rotate').hidden = $('#flip').hidden = !movable;
+    $('#rotate').disabled = $('#flip').disabled = selected === null;
+    $('#flip').textContent = m.id === 'two-colour-counters' ? 'Turn over' : 'Flip';
+    $('#pegs').hidden = !['coordinate-pegboard', 'geoboard'].includes(m.id);
+    $('#roll').hidden = !m.id.endsWith('dice');
+    let [a, b, c] = s.v;
+    let msg = movable ? (selected == null ? 'Select a piece to rotate or flip it.' : 'Arrow keys move the selected piece.') : '';
+    if (m.id === 'hundred-square')
+        msg = shadedCount() + ' of 100 shaded';
+    if (m.id === 'bar-model')
+        msg = shadedCount() + ' of ' + a + ' shaded';
+    if (m.id === 'dienes-blocks')
+        msg = (a * 100) + ' + ' + (b * 10) + ' + ' + c + ' = ' + (100 * a + 10 * b + c);
+    if (m.id === 'tak-tiles' && s.v[3])
+        msg = 'Drag the tiles to rearrange the dot patterns.';
+    if (m.id === 'coins')
+        msg = '£' + a + '.' + String(b).padStart(2, '0');
+    if (m.id === 'two-colour-counters') {
+        let blue = stage.querySelectorAll('circle[fill="#86c9ff"]').length;
+        msg = blue + ' blue, ' + (a + b - blue) + ' coral';
+    }
+    if (m.id === 'directed-counters')
+        msg = a + ' − ' + b + ' = ' + (a - b);
+    if (m.id === 'unit-box')
+        msg = a + ' × ' + b + ' × ' + c + ' = ' + a * b * c + ' cubic units';
+    if (m.id === 'counters')
+        msg = a + ' × ' + b + ' = ' + a * b;
+    if (m.id === 'dice')
+        msg = a + ' + ' + b + ' = ' + (a + b);
+    if (m.id === 'place-value-dice')
+        msg = a * 100 + ' + ' + b * 10 + ' + ' + c + ' = ' + (100 * a + 10 * b + c);
+    if (s.hideLabels)
+        msg = 'Labels hidden';
+    $('#info').textContent = msg || 'White background · Editable SVG';
+}
+function shadedCount() { return stage.querySelectorAll('[data-cell] rect[fill="#c8f23d"]').length; }
+function paint() { stage.innerHTML = render(m.id, s.v, s); if (mode === 'move')
+    setMode(mode); if (selected != null)
+    stage.querySelector('[data-piece="' + selected + '"]')?.style.setProperty('filter', 'drop-shadow(0 0 4px #794be5)'); controls(); refresh(); }
+function cell(k) {
+    historyStep();
+    if (!$('#pegs').hidden) {
+        let a = s.v[0];
+        if (!s.pegs)
+            s.pegs = [a + 2, 2 * a, (a - 1) * (a + 1) + Math.ceil(a / 2)];
+        if (s.pegs.includes(+k))
+            s.pegs = s.pegs.filter(i => i !== +k);
+        else
+            s.pegs.push(+k);
+    }
+    else if (m.id === 'counting-stick' && k.startsWith('1-')) {
+        const existing=Object.keys(s.marks).find(key=>key.startsWith('1-')&&s.marks[key]);
+        const current=existing||(s.marks['0-0']?'':'1-'+Math.min(s.v[2]-1,3));
+        for(const key in s.marks)if(key.includes('-'))delete s.marks[key];
+        s.marks[current===k?'0-0':k]=true;
+    }
+    else if (m.id === 'rekenrek') {
+        let [r, i] = k.split('-').map(Number);
+        s.v[r] = i < s.v[r] ? i : i + 1;
+    }
+    else {
+        s.marks[k] = !s.marks[k];
+        if (['ten-frame', 'hungarian-frame', 'bar-model', 'hundred-square'].includes(m.id)) {
+            let index = m.id === 'bar-model' ? 1 : 0;
+            let total = m.id === 'bar-model' ? s.v[0] : m.id === 'hundred-square' ? 100 : 10;
+            let old = s.v[index];
+            let on = Array.from({ length: total }, (_, i) => (i < old) !== !!s.marks[i]);
+            s.v[index] = on.filter(Boolean).length;
+            s.marks = {};
+            on.forEach((v, i) => { if (v !== (i < s.v[index]))
+                s.marks[i] = true; });
+        }
+    }
+    paint();
+}
+function coords(e) { let p = new DOMPoint(e.clientX, e.clientY).matrixTransform(stage.firstElementChild.getScreenCTM().inverse()); return [Math.round(p.x * 10) / 10, Math.round(p.y * 10) / 10]; }
+function eraseAt(p) { let paths = all('#stage #annotations path'); for (let j = paths.length - 1; j >= 0; j--) {
+    let path = paths[j];
+    path.setAttribute('stroke-width', 21);
+    let yes = path.isPointInStroke(new DOMPoint(...p));
+    path.setAttribute('stroke-width', 5);
+    if (yes) {
+        if (!gesture.changed)
+            historyStep();
+        gesture.changed = true;
+        s.strokes.splice(j, 1);
+        paint();
+        break;
+    }
+} }
+stage.onpointerdown = e => {
+    if (gesture || e.button !== 0)
+        return;
+    let p = coords(e);
+    if (p[0] < 0 || p[0] > 900 || p[1] < 0 || p[1] > 540)
+        return;
+    let obj = e.target.closest('[data-piece]'), part = e.target.closest('[data-cell]');
+    if (mode === 'move' && part) {
+        cell(part.dataset.cell);
+        return;
+    }
+    if (mode === 'move' && !obj) {
+        selected = null;
+        paint();
+        return;
+    }
+    stage.setPointerCapture(e.pointerId);
+    gesture = { id: e.pointerId, p, mode };
+    if (mode === 'pen') {
+        historyStep();
+        s.strokes.push({ colour, points: [p] });
+        paint();
+    }
+    else if (mode === 'erase')
+        eraseAt(p);
+    else {
+        selected = obj.dataset.piece;
+        let parent = obj.parentNode.getScreenCTM();
+        gesture.scale = parent.a / stage.firstElementChild.getScreenCTM().a;
+        gesture.start = s.moves[selected] || [0, 0, 0, 1];
+        let rect = obj.getBoundingClientRect(), svg = stage.firstElementChild, inv = svg.getScreenCTM().inverse();
+        let l = new DOMPoint(rect.left, rect.top).matrixTransform(inv), r = new DOMPoint(rect.right, rect.bottom).matrixTransform(inv);
+        gesture.bounds = [l.x, l.y, r.x, r.y];
+        paint();
+    }
+};
+stage.onpointermove = e => {
+    if (!gesture || e.pointerId !== gesture.id)
+        return;
+    let p = coords(e), q = gesture;
+    if (q.mode === 'pen') {
+        let pts = s.strokes.at(-1).points;
+        if (Math.hypot(p[0] - pts.at(-1)[0], p[1] - pts.at(-1)[1]) < 1.2)
+            return;
+        pts.push(p);
+        stage.querySelector('#annotations path:last-child').setAttribute('d', 'M' + pts.join(' L'));
+    }
+    else if (q.mode === 'erase')
+        eraseAt(p);
+    else {
+        if (!q.changed) {
+            historyStep();
+            q.changed = true;
+        }
+        let [x, y, r, f] = q.start, [l, t, right, bottom] = q.bounds;
+        x += Math.max(4 - l, Math.min(896 - right, p[0] - q.p[0])) / q.scale;
+        y += Math.max(4 - t, Math.min(536 - bottom, p[1] - q.p[1])) / q.scale;
+        s.moves[selected] = [x, y, r, f];
+        stage.querySelector('[data-piece="' + selected + '"]').setAttribute('transform', 'translate(' + x + ' ' + y + ')');
+    }
+};
+stage.onpointerup = stage.onpointercancel = stage.onlostpointercapture = e => { if (gesture?.id === e.pointerId) {
+    gesture = null;
+    paint();
+} };
+function turn(flip) { if (selected == null)
+    return; historyStep(); if (flip && m.id === 'two-colour-counters') {
+    s.marks[selected] = !s.marks[selected];
+    paint();
+    return;
+} let [x, y, r, f] = s.moves[selected] || [0, 0, 0, 1]; s.moves[selected] = [x, y, flip ? r : (r + (m.id === 'pattern-blocks' ? 30 : m.id === 'tangrams' ? 45 : 90)) % 360, flip ? -f : f]; paint(); keepInside(); }
+function keepInside() { let o = stage.querySelector('[data-piece="' + selected + '"]'); if (!o)
+    return; let k = o.parentNode.getScreenCTM().a, rect = o.getBoundingClientRect(), svg = stage.firstElementChild.getScreenCTM(), v = s.moves[selected]; for (let i = 0; i < 2; i++) {
+    let min = i ? rect.top : rect.left, max = i ? rect.bottom : rect.right, start = i ? svg.f : svg.e, end = start + (i ? 540 : 900) * svg.a;
+    v[i] += (Math.max(0, start - min + 3) - Math.max(0, max - end + 3)) / k;
+} paint(); }
+$('#rotate').onclick = () => turn(false);
+$('#flip').onclick = () => turn(true);
+$('#reset').onclick = () => { historyStep(); entry.now = s = fresh(m); selected = null; setMode('move'); paint(); };
+$('#hide').onchange = e => { historyStep(); s.hideLabels = e.target.checked; paint(); };
+$('#pegs').onclick = () => { historyStep(); s.pegs = []; paint(); };
+$('#roll').onclick = () => { historyStep(); s.v = m.fields.map(f => f[2] + Math.floor(Math.random() * (f[3] - f[2] + 1))); paint(); };
+$('#clear').onclick = () => { historyStep(); s.strokes = []; paint(); };
+$('#undo').onclick = () => restore(entry.past, entry.future);
+$('#redo').onclick = () => restore(entry.future, entry.past);
+$('#full').onclick = async () => { try {
+    if (document.fullscreenElement)
+        await document.exitFullscreen();
+    else
+        await $('.board').requestFullscreen();
+}
+catch {
+    note('Use your browser’s full screen view.');
+} };
+$('#print').onclick = () => window.print();
+document.onkeydown = e => { if (gesture || ['INPUT', 'SELECT'].includes(e.target.tagName))
+    return; if (e.key.startsWith('Arrow') && selected != null) {
+    e.preventDefault();
+    historyStep();
+    let [x, y, r, f] = s.moves[selected] || [0, 0, 0, 1], d = e.shiftKey ? 10 : 1;
+    s.moves[selected] = [x + d * ((e.key === 'ArrowRight') - (e.key === 'ArrowLeft')), y + d * ((e.key === 'ArrowDown') - (e.key === 'ArrowUp')), r, f];
+    paint();
+    keepInside();
+    return;
+} if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z') {
+    e.preventDefault();
+    $(e.shiftKey ? '#redo' : '#undo').click();
+} if (e.key === 'Escape')
+    setMode('move'); };
+function serialise() { return render(m.id, s.v, s).replace('</title>', '</title><metadata id="nexa-v1">' + JSON.stringify({ id: m.id, ...s }) + '</metadata>'); }
+$('#save').onclick = () => { let blob = new Blob([serialise()], { type: 'image/svg+xml' }), a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = m.id + '.svg'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 3000); };
+$('#open').onclick = () => $('#file').click();
+function readSaved(raw) {
+    const doc = new DOMParser().parseFromString(raw, 'image/svg+xml');
+    if (doc.querySelector('parsererror'))
+        throw Error();
+    const id = doc.documentElement.querySelector('metadata#nexa-v1'), data = id ? JSON.parse(id.textContent) : { id: models.find(x => x.name === doc.querySelector('title')?.textContent)?.id };
+    const model = models.find(x => x.id === data.id);
+    if (!model)
+        throw Error();
+    let next = fresh(model);
+    if (!id)
+        return [model.id, next];
+    const num = v => Number.isFinite(v) && Math.abs(v) < 100000, tuple = (p, len) => Array.isArray(p) && p.length === len && p.every(num);
+    if (!tuple(data.v, model.fields.length) || !data.v.every((v, i) => Number.isInteger(v) && v >= model.fields[i][2] && v <= model.fields[i][3] && (model.fields[i][4] == null || v <= data.v[model.fields[i][4]])))
+        throw Error();
+    next.v = data.v;
+    next.hideLabels = data.hideLabels === true;
+    for (let [key, value] of Object.entries(data.moves))
+        if (/^p\d+$/.test(key) && tuple(value, 4) && Math.abs(value[3]) === 1)
+            next.moves[key] = value;
+    for (let [key, value] of Object.entries(data.marks))
+        if (/^(?:p\d+|[0-9-]+)$/.test(key) && value === true)
+            next.marks[key] = true;
+    if (Array.isArray(data.pegs) && data.pegs.every(v => Number.isInteger(v) && v >= 0 && v < (data.v[0] + 1) ** 2))
+        next.pegs = data.pegs;
+    next.strokes = data.strokes.map(({ colour, points }) => { if (!penColours.includes(colour) || !points.length || !points.every(p => tuple(p, 2)))
+        throw Error(); return { colour, points }; });
+    return [model.id, next];
+}
+$('#file').onchange = async (e) => { let f = e.target.files[0]; if (!f)
+    return; try {
+    if (f.size > 10000000)
+        throw Error();
+    let [id, next] = readSaved(await f.text());
+    $('#search').value = '';
+    populate();
+    choose(id);
+    historyStep();
+    entry.now = s = next;
+    paint();
+    note('Opened ' + m.name);
+}
+catch {
+    note('Choose an SVG saved from Nexa Maths.');
+}
+finally {
+    e.target.value = '';
+} };
+populate();
+
+let filter='All', lastScroll=0;
+function showCollection(){
+ const q=$('#findTool').value.trim().toLowerCase();
+ const matching=models.filter(item=>(filter==='All'||item.group===filter)&&[item.name,item.id,item.group,item.id==='dienes-blocks'?'base 10 dienes':item.id==='equation-solver'?'balance':item.id==='coins'?'money pounds pence':''].join(' ').toLowerCase().includes(q));
+ $('#collection').replaceChildren();
+ for(const item of matching){
+  let a=document.createElement('a');a.href='#'+item.id;
+  a.innerHTML=render(item.id).replaceAll('nexa-metal-', 'index-metal-').replaceAll('id="diagram"','').replaceAll('id="annotations"','').replace('role="img"','aria-hidden="true"')+'<span>'+item.name+' <b aria-hidden="true">↗</b></span>';
+  a.onclick=()=>{lastScroll=window.scrollY};$('#collection').append(a);
+ }
+ if(!matching.length)$('#collection').innerHTML='<p>No matches. Try another word or choose All.</p>';
+}
+for(const group of ['All',...groups]){let b=document.createElement('button');b.textContent=group;b.setAttribute('aria-pressed',group===filter);b.onclick=()=>{filter=group;all('#categories button').forEach(o=>o.setAttribute('aria-pressed',o===b));showCollection()};$('#categories').append(b)}
+$('#findTool').oninput=showCollection;
+function route(){
+ const id=location.hash.slice(1);
+ const gallery=!id||id==='all';
+ $('#catalogue').hidden=!gallery;
+ $('#wrap').hidden=gallery;$('header').hidden=gallery;
+ if(gallery){document.title='All '+models.length+' maths tools · Nexa Labs';showCollection();window.scrollTo(0,lastScroll)}
+ else {choose(id);window.scrollTo(0,0);$('main').scrollTop=0}
+}
+const sourcePage=new URLSearchParams(location.search).get('from');
+if(sourcePage==='square'||sourcePage==='labs'){
+  const home=$('#toolnav .return');home.href=sourcePage==='labs'?'guide.html#try':'guide.html#try';home.innerText='← Hundred Square';
+  const next=$('#toolnav .toLabs');if(next){next.href='#all';next.innerText='All 35 tools'}
+}
+window.onhashchange=route;route();
+
+</script></body></html>
