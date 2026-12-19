@@ -891,7 +891,12 @@ canvas:focus-visible{z-index:auto;outline-offset:-4px}
  .global #list{max-height:none;min-height:68px;flex:1}
  .global #intro{flex:none}
  .global #intro #summary{font-size:15px;line-height:1.32}
- .global:has(#deckTurn.showBack) #layout{height:auto;min-height:clamp(575px,calc(100svh - 136px),807px)}
+ /* The hidden school directory must never size the back of a card. */
+ #stage #deckTurn.showBack #layout{position:absolute;inset:0;min-height:0;height:100%;overflow:hidden}
+ #stage #deckTurn.showBack #reverse{position:relative;min-height:clamp(505px,100svh - 136px,830px)}
+ #stage #deckTurn.showBack #reverse #numbers{min-height:min-content}
+ #stage #deckTurn.showBack #reverse #numbers h3{padding-right:64px}
+ #stage #deckTurn.showBack #reverse #posterArt{min-height:220px}
 }
 @media(max-width:720px){
  #surprise{font-size:13px;padding:0 7px;gap:5px}
