@@ -1358,7 +1358,7 @@ Card and summary sources · [1](<https://xpschool.org/about-us/what-is-xp-school
 
 Barry, Wales, UK · [School or project website](<https://www.cadoxtonprimaryschool.com/>)
 
-Families at Cadoxton can shop for surplus food and choose what to pay. The shop and café give children a way to explore who gets to eat well and what happens to food that goes unsold.
+Cadoxton turned a shipping container into a shop called Cadog’s Corner. Families choose what to pay for food that would otherwise go to waste. Pupils investigate how food is grown and why we throw so much away.
 
 **Review note** — Big Bocs Bwyd describes Cadoxton’s shop and café. The Welsh Government case study describes the wider programme. The project partner’s page has an unexpected URL but identifies Cadoxton by name.
 
@@ -1383,7 +1383,7 @@ Card and summary sources · [1](<https://bigbocsbwyd.co.uk/school/llandaff-schoo
 
 | Idea | What the game says | Sources |
 | --- | --- | --- |
-| A pay-as-you-feel shop | Cadoxton’s Big Bocs Bwyd shop offers surplus food to families. Customers decide how much to pay. What do you need to know to keep a shop like that running? | [1](<https://bigbocsbwyd.co.uk/school/llandaff-school/>) · [2](<https://businesswales.gov.wales/foodanddrink/sites/foodanddrink/files/documents/220419%20ap%20issue4%20CFI%20Big%20Bocs%20Bwyd%20Case%20Study%20ENG%20150806.pdf#page=3>) |
+| A pay-as-you-feel shop | Cadog’s Corner is part of Big Bocs Bwyd, a network of school food shops in Wales. Families choose what to pay. How would you budget for the next delivery if you didn’t know how much you’d take at the till? | [1](<https://bigbocsbwyd.co.uk/school/llandaff-school/>) · [2](<https://businesswales.gov.wales/foodanddrink/sites/foodanddrink/files/documents/220419%20ap%20issue4%20CFI%20Big%20Bocs%20Bwyd%20Case%20Study%20ENG%20150806.pdf#page=3>) |
 | A second life for a container | Big Bocs Bwyd turns shipping containers into small farm shops on school grounds. Children can see a food distribution system at work on their doorstep. | [2](<https://businesswales.gov.wales/foodanddrink/sites/foodanddrink/files/documents/220419%20ap%20issue4%20CFI%20Big%20Bocs%20Bwyd%20Case%20Study%20ENG%20150806.pdf#page=3>) · [1](<https://bigbocsbwyd.co.uk/school/llandaff-school/>) |
 | Where surplus food goes | The school works with FareShare to put food that might otherwise go to waste on the shelves of its shop and café. | [1](<https://bigbocsbwyd.co.uk/school/llandaff-school/>) |
 | Pupils shape the questions | Teachers and children plan enquiries together. The questions draw on what pupils are curious about and what is happening in their community. | [3](<https://www.cadoxtonprimaryschool.com/our-curriculum>) · [4](<https://estyn.gov.wales/education-providers/cadoxton-community-primary/>) |
