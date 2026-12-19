@@ -4,7 +4,7 @@
 
 ## Cool Schools
 
-[Play Cool Schools](https://labs.nexa.education/cool-schools#world) or open [cool-schools/index.html](cool-schools/index.html) in a browser after downloading the repository. The game runs offline. Follow the links to visit the schools when you’re online.
+[Play Cool Schools](https://labs.nexa.education/cool-schools#world) or open [cool-schools/index.html](cool-schools/index.html) in a browser after downloading the repository. The game runs offline with illustrated cards. The live version shows photographs on the back of each card. Those photos have their own terms and are excluded from the download and the repository licences. Follow the links to visit the schools when you’re online.
 
 The [source register](cool-schools/SOURCES.md) links each school card and its eight classroom ideas to the material we used. We chose the schools for the different ways they approach education. The order in the game is not a ranking.
 

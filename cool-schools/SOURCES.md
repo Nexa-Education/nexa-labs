@@ -10,6 +10,8 @@ The entries describe what schools, partners and public bodies report. They do no
 
 We compared the cards and classroom ideas with published information from schools, public bodies, project partners and reporting. The references below show which sources informed each entry. Questions addressed to the player are prompts written by Nexa. Inclusion does not imply endorsement by a school. Nexa’s own entry describes a proposed model. Fees and admissions arrangements can change.
 
+The live cards link to photo sources. Photos are resized and may be cropped to fit. The download uses Nexa’s illustrations. Each photograph has its own terms and is excluded from this repository’s licences.
+
 ## Schools
 
 - [Alpha School](#school-1) · Austin, Texas, USA
@@ -50,6 +52,8 @@ We compared the cards and classroom ideas with published information from school
 Austin, Texas, USA · [School or project website](<https://alpha.school/austin/>)
 
 At Alpha Austin, pupils spend about two hours each morning on core subjects. Guides coach them individually, and the afternoon is for practical workshops.
+
+Photo on [card 1](https://labs.nexa.education/cool-schools#card-1) · [Alpha Austin](<https://alpha.school/austin/>)
 
 ### School card
 
@@ -95,6 +99,8 @@ Cambridge, Massachusetts, USA · [School or project website](<https://nuvuschool
 
 At NuVu, pupils from different year groups spend three to four weeks on a design challenge. They build prototypes and explain their decisions to coaches and peers.
 
+Photo on [card 2](https://labs.nexa.education/cool-schools#card-2) · [NuVu studio](<https://nuvuschool.org/post/what-is-a-design-studio-robots-monsters-and-the-language-of-film>)
+
 ### School card
 
 **A design studio for a school**  
@@ -137,6 +143,8 @@ Card and summary sources · [1](<https://www.cambridgeday.com/2025/12/01/an-expe
 San Francisco, California, USA · [School or project website](<https://www.redbridgesf.org/>)
 
 At Red Bridge, pupils gradually take responsibility for planning and assessing their work. How independently they can do that helps determine which group they join.
+
+Photo on [card 3](https://labs.nexa.education/cool-schools#card-3) · [Red Bridge](<https://www.redbridgesf.org/about/mission-and-vision>)
 
 ### School card
 
@@ -181,6 +189,8 @@ Arlington, Virginia, USA · [School or project website](<https://www.villagescho
 
 The Village School groups pupils of different ages in shared studios. It gives children substantial control over their time, including long periods of outdoor play.
 
+Photo on [card 4](https://labs.nexa.education/cool-schools#card-4) · [The Village School](<https://www.villageschoolnova.org/about-us>)
+
 ### School card
 
 **Room to decide how to learn**  
@@ -223,22 +233,24 @@ Card and summary sources · [1](<https://www.villageschoolnova.org/ages>) · [2]
 
 London, UK · [School or project website](<https://www.nexa.school/>)
 
-Can you calculate 25% off? Can your market stall afford to offer it? Nexa combines AI-supported practice with pupil-led projects. Its training for state school teachers covers coaching and project-based learning.
+The teacher is the best resource in the room. We want every child in a state school to get the best of AI. Learning science and teacher education have shaped Nexa from day one.
 
-**Review note** — Nexa supplied the model, the maths example and the outline of its proposed teacher training. The classroom illustrates the design. It makes no claim about a live pilot, results or an operating school.
+**Review note** — Nexa supplied the model and the outline of its proposed teacher training. The classroom illustrates the design. It makes no claim about a live pilot, results or an operating school.
+
+Photo on [card 5](https://labs.nexa.education/cool-schools#card-5) · [Robin Webster](<https://commons.wikimedia.org/wiki/File:London_Nautical_School,_Stamford_Street,_SE1_-_geograph.org.uk_-_6712414.jpg>) · London Nautical School, Stamford Street, SE1 · [CC BY-SA 2.0](<https://creativecommons.org/licenses/by-sa/2.0/>) · London Nautical School is the setting for the game.
 
 ### School card
 
-**From percentages to a market stall**  
+**More time for each pupil**\
 Secondary school model · 4 skills · REAL curriculum
 
 | Field | Description |
 | --- | --- |
-| School day | Personalised practice in core subjects feeds into pupil-led projects. |
+| School day | Pupils practise at their own pace, then use what they’ve learnt in projects. |
 | Pupil choice | Pupils might make a film, build an app or run a business. |
-| Adult support | Teachers coach pupils and decide when to step in and teach. |
-| Teacher CPD | Staff rehearse coaching conversations and run a project as learners. |
-| Funding | Designed for state schools. |
+| Adult support | Teachers decide when to ask another question, explain an idea or set a harder problem. |
+| Teacher CPD | Teachers practise coaching and experience project-based learning as pupils. |
+| Access | Designed for state schools so every child can get individual support. |
 
 Card and summary sources · [1](<https://www.nexa.school/>) · [2](<https://www.nexa.school/about>) · Nexa design and training materials
 
@@ -248,10 +260,10 @@ Card and summary sources · [1](<https://www.nexa.school/>) · [2](<https://www.
 | --- | --- | --- |
 | Socratic questioning | A pupil says 25% of £12 is £3. The teacher asks, “What did you do in your head?” Then, “Would that work for 25% of an hour?” The second question tests whether the pupil can use the idea somewhere new. | Nexa design and training materials · [1](<https://www.nexa.school/>) (context) |
 | Metacognitive strengthening | How did you decide where to start? Where did you get stuck? What will you try next time? Nexa builds reflection into each maths quest so pupils can get better at directing their own learning. | Nexa design and training materials · [1](<https://www.nexa.school/>) (context) |
-| CPD for teachers | Teachers rehearse coaching conversations, including when to stop asking questions and teach directly. They try a short project as pupils, plan one for their own class and practise giving feedback on unfinished work. | Nexa design and training materials · [1](<https://www.nexa.school/>) (context) |
-| Personalised learning and AI | A short diagnostic finds the first gap in a pupil’s maths. Practice starts there. In Nexa’s design, AI supports practice while the teacher decides when to coach one pupil or bring the class back together. | Nexa design and training materials · [1](<https://www.nexa.school/>) (context) |
-| Learning science | A quarter of a squad, 15 minutes and 25% off a bill all share a structure. Pupils try a problem first, study a worked example, then tackle a new one as the hints fall away. | Nexa design and training materials · [1](<https://www.nexa.school/>) (context) |
-| Designed for state schools | A school can start with one piece of Nexa, such as training teachers to coach pupils, and build from there. The learning engine, teacher training and project curriculum are designed to work together. | Nexa design and training materials · [1](<https://www.nexa.school/>) · [2](<https://www.nexa.school/about>) (context) |
+| CPD for teachers | How do you teach through projects? Start by doing one. In Nexa’s CPD on coaching and project-based learning, teachers take the pupil’s seat, give each other feedback on unfinished work and design a project for their own class. | Nexa design and training materials · [1](<https://www.nexa.school/>) (context) |
+| Personalised learning and AI | Two pupils get the same question wrong. One is stuck on fractions. The other has misread the question. We’re designing AI to help teachers spot the difference and give each pupil the right practice. The teacher decides what to do next. | Nexa design and training materials · [1](<https://www.nexa.school/>) (context) |
+| Learning science | What do a quarter of a squad, 15 minutes and 25% off a bill have in common? Pupils try a problem, study a worked example and then tackle a new one with fewer hints. The aim is to recognise the same maths in a different setting. | Nexa design and training materials · [1](<https://www.nexa.school/>) (context) |
+| Why state schools? | Every child deserves a teacher who sees what they’re capable of and helps them see it too. We want teachers in state schools to shape how AI is used so they have more time to do just that. | Nexa design and training materials · [1](<https://www.nexa.school/>) · [2](<https://www.nexa.school/about>) (context) |
 | REAL-world skills | Who decides what makes the final cut when a film crew disagrees? Teachers use moments like this to teach resilience, emotional intelligence, agency and learning how to learn. Together, they make up Nexa’s REAL curriculum. | Nexa design and training materials · [1](<https://www.nexa.school/>) (context) |
 | Project-based learning | Pupils choose a project and take it to a real audience. A team running a market stall has to agree a budget, set prices, sell to customers and decide what to change after the first day. | Nexa design and training materials · [1](<https://www.nexa.school/>) (context) |
 
@@ -267,6 +279,8 @@ Card and summary sources · [1](<https://www.nexa.school/>) · [2](<https://www.
 Roermond, Netherlands · [School or project website](<https://wingsroermond.nl/agora/onderwijs-op-agora/onderwijs-op-wings-agora>)
 
 Pupils turn their own questions into projects. A coach helps them plan the work and find a route to national exams.
+
+Photo on [card 6](https://labs.nexa.education/cool-schools#card-6) · [Edge Foundation](<https://www.edge.co.uk/news-and-events/blogs/wings-agora-roermond-and-the-value-of-self-directed-learning/>)
 
 ### School card
 
@@ -310,10 +324,12 @@ Tachikawa, Japan · [School or project website](<https://fujikids.jp/en/>)
 
 The roof is a playground. The oval building gives children a continuous running route, with classrooms and a courtyard below.
 
+Photo on [card 7](https://labs.nexa.education/cool-schools#card-7) · [Tezuka Architects](<https://www.tezuka-arch.com/english/works/education/fujiyochien/>)
+
 ### School card
 
 **A roof you can run around**  
-Early years · 183 metres · Oval perimeter
+Early years · 183 m · around the roof
 
 | Field | Description |
 | --- | --- |
@@ -351,6 +367,8 @@ Card and summary sources · [1](<https://ideas.ted.com/inside-the-worlds-best-ki
 Chalan Beel, Bangladesh · [School or project website](<https://shidhulai.org/>)
 
 A boat collects children along the river, moors and becomes their classroom. This stop represents a network of floating schools.
+
+Photo on [card 8](https://labs.nexa.education/cool-schools#card-8) · [Shidhulai](<https://shidhulai.org/>)
 
 ### School card
 
@@ -396,6 +414,8 @@ Johannesburg, South Africa · [School or project website](<https://www.africanle
 
 Students from across Africa run enterprises in a simulated campus economy. They also study African history, writing and leadership.
 
+Photo on [card 9](https://labs.nexa.education/cool-schools#card-9) · [ChiaYJL](<https://commons.wikimedia.org/wiki/File:ALACampus.jpg>) · ALACampus.jpg · [CC BY-SA 4.0](<https://creativecommons.org/licenses/by-sa/4.0/>)
+
 ### School card
 
 **Running a business on campus**  
@@ -438,6 +458,8 @@ Card and summary sources · [1](<https://www.africanleadershipacademy.org/2024/0
 Melbourne, Australia · [School or project website](<https://tc.vic.edu.au/>)
 
 This government school organises secondary education into three stages. Pupils gain more control over what they study as they progress.
+
+Photo on [card 10](https://labs.nexa.education/cool-schools#card-10) · [Ottre](<https://commons.wikimedia.org/wiki/File:Templestowe_College_front1.jpg>) · Templestowe College front1.jpg · [Public domain](<https://commons.wikimedia.org/wiki/File:Templestowe_College_front1.jpg#Licensing>)
 
 ### School card
 
@@ -482,6 +504,8 @@ Ahmedabad, India · [School or project website](<https://schoolriverside.com/>)
 
 Children use a four-stage design process to tackle problems they notice at school, at home and in their neighbourhood.
 
+Photo on [card 11](https://labs.nexa.education/cool-schools#card-11) · [The Riverside School](<https://schoolriverside.com/Campus>)
+
 ### School card
 
 **What would you change nearby?**  
@@ -525,6 +549,8 @@ Bali, Indonesia · [School or project website](<https://bali.greenschool.org/>)
 
 Bamboo buildings, gardens and a waste centre make it possible to follow the movement of materials through the school.
 
+Photo on [card 12](https://labs.nexa.education/cool-schools#card-12) · [IBUKU](<https://ibuku.com/project/heart-of-school-at-green-school/>)
+
 ### School card
 
 **Following the trail of a school lunch**  
@@ -567,6 +593,8 @@ Jerusalem · [School or project website](<https://www.handinhandk12.org/school/j
 
 Jewish and Arab children study together in Hebrew and Arabic. Teachers invite pupils to discuss different perspectives on life in Jerusalem.
 
+Photo on [card 13](https://labs.nexa.education/cool-schools#card-13) · [Hand in Hand](<https://www.handinhandk12.org/school/jerusalem/>)
+
 ### School card
 
 **Two languages in one classroom**  
@@ -608,6 +636,8 @@ Auckland, New Zealand · [School or project website](<https://hoaniwaititi.schoo
 
 The school grew from families’ efforts to educate their children in te reo Māori. It sits within an urban marae, a meeting place for the Māori community.
 
+Photo on [card 14](https://labs.nexa.education/cool-schools#card-14) · [Te Kura Kaupapa Māori o Hoani Waititi Marae](<https://hoaniwaititi.school.nz/about-us/>)
+
 ### School card
 
 **A school rooted in its marae**  
@@ -648,6 +678,8 @@ Card and summary sources · [1](<https://hoaniwaititi.school.nz/about-us/>) · [
 Thika, Kenya · [School or project website](<https://mpesafoundationacademy.ac.ke/>)
 
 Pupils work on practical problems in weekly sessions, draw on several subjects and develop prototypes with advice from specialists.
+
+Photo on [card 15](https://labs.nexa.education/cool-schools#card-15) · [M-PESA Foundation Academy](<https://mpesafoundationacademy.ac.ke/facilities/>)
 
 ### School card
 
@@ -693,6 +725,8 @@ Rwamagana District, Rwanda · [School or project website](<https://www.asyv.org/
 
 The village combines secondary education with residential care. Stable relationships, health, creative work and community service all have a place in its model.
 
+Photo on [card 16](https://labs.nexa.education/cool-schools#card-16) · [Agahozo-Shalom Youth Village](<https://www.asyv.org/the-asyv-model>)
+
 ### School card
 
 **School starts with a place to belong**  
@@ -735,6 +769,8 @@ São Paulo, Brazil · [School or project website](<https://amorimlima.org.br/>)
 
 At this municipal school, pupils follow research guides, organise their work with a tutor and share responsibility for the school’s common spaces.
 
+Photo on [card 17](https://labs.nexa.education/cool-schools#card-17) · [Julio.avanzo](<https://commons.wikimedia.org/wiki/File:Amorim_lim2.jpg>) · Amorim lim2.jpg · [CC BY-SA 3.0](<https://creativecommons.org/licenses/by-sa/3.0/>)
+
 ### School card
 
 **Research together, write your own answers**  
@@ -776,6 +812,8 @@ Card and summary sources · [1](<https://amorimlima.org.br/dispositivos-pedagogi
 Envigado, Colombia · [School or project website](<https://www.colegiofontan.edu.co/>)
 
 Pupils can start or finish a school year at different times. Learning to organise, monitor and take responsibility for study is an explicit part of the curriculum.
+
+Photo on [card 18](https://labs.nexa.education/cool-schools#card-18) · [Colegio Fontán](<https://www.colegiofontan.edu.co/>)
 
 ### School card
 
@@ -821,6 +859,8 @@ Pupils can trace how their school uses water, sunlight and food. Water from the 
 
 **Review note** — The local authority and TAGMA give different floor areas. This entry uses TAGMA’s description of the systems and omits disputed figures.
 
+Photo on [card 19](https://labs.nexa.education/cool-schools#card-19) · [TAGMA](<https://somostagma.com/una-escuela-sustentable-uruguay/>)
+
 ### School card
 
 **Where does the water go next?**  
@@ -862,6 +902,8 @@ Card and summary sources · [1](<https://somostagma.com/una-escuela-sustentable-
 Copenhagen, Denmark · [School or project website](<https://oerestadgym.dk/in-english/>)
 
 Open study areas, round classrooms and movable bookshelves give teachers and pupils different ways to organise a lesson.
+
+Photo on [card 20](https://labs.nexa.education/cool-schools#card-20) · [Dawm](<https://commons.wikimedia.org/wiki/File:Ørestad_Gymnasium_-_inside_(2016).jpg>) · Ørestad Gymnasium – inside (2016) · [CC0](<https://creativecommons.org/publicdomain/zero/1.0/>)
 
 ### School card
 
@@ -906,6 +948,8 @@ London, UK · [School or project website](<https://ldeutc.co.uk/>)
 
 At this technical college in London’s Royal Docks, employers help set the problems students tackle and give feedback on the finished work.
 
+Photo on [card 21](https://labs.nexa.education/cool-schools#card-21) · [Scott Brownrigg](<https://www.scottbrownrigg.com/work/projects/london-design-and-engineering-utc/>)
+
 ### School card
 
 **Employers set the brief**  
@@ -947,6 +991,8 @@ Card and summary sources · [1](<https://www.ldeutc.co.uk/key-info/about-us/empl
 Online · British curriculum · [School or project website](<https://www.minervavirtual.com/>)
 
 Pupils prepare independently, join subject teachers for live online lessons and meet a personal mentor every week.
+
+Photo on [card 22](https://labs.nexa.education/cool-schools#card-22) · [Minerva](<https://www.minervavirtual.com/>)
 
 ### School card
 
@@ -990,6 +1036,8 @@ Learning hubs worldwide · [School or project website](<https://www.boundless.li
 
 Families travel together for a few weeks or longer. Children attend a local centre that follows the same programme across destinations.
 
+Photo on [card 23](https://labs.nexa.education/cool-schools#card-23) · [Boundless Life](<https://www.boundless.life/education-center>)
+
 ### School card
 
 **A familiar week in a new place**  
@@ -1032,6 +1080,8 @@ Card and summary sources · [1](<https://www.boundless.life/boundless-education>
 Barcelona, Spain · [School or project website](<https://www.learnlife.com/urban-hub>)
 
 Teenagers in Barcelona design projects with learning guides, choose specialist studios and present their progress to their families.
+
+Photo on [card 24](https://labs.nexa.education/cool-schools#card-24) · [Learnlife virtual tour](<https://www.learnlife.com/urban-hub#:~:text=Take%20a%20virtual%20tour>)
 
 ### School card
 
@@ -1079,6 +1129,8 @@ At this Toronto secondary school, pupils help build the timetable. They also cha
 
 **Review note** — School and board pages differ on council meeting days and frequency, so no fixed schedule is given.
 
+Photo on [card 25](https://labs.nexa.education/cool-schools#card-25) · [Lucastphotography](<https://commons.wikimedia.org/wiki/File:Western-Tech-Aerial.jpg>) · Western-Tech-Aerial.jpg · [CC BY-SA 4.0](<https://creativecommons.org/licenses/by-sa/4.0/>)
+
 ### School card
 
 **Who chairs the meeting?**  
@@ -1123,6 +1175,8 @@ Ntinda, Kampala, Uganda · [School or project website](<https://www.ugandaschool
 
 At this boarding school in Ntinda, pupils study Uganda’s national primary curriculum through sign language. Parents and pre-school children can learn to sign together.
 
+Photo on [card 26](https://labs.nexa.education/cool-schools#card-26) · [Uganda School for the Deaf](<https://www.ugandaschoolforthedeaf.school/academics>)
+
 ### School card
 
 **Learning maths and science in sign language**  
@@ -1166,6 +1220,8 @@ Monteverde, Costa Rica · [School or project website](<https://cloudforestschool
 In Monteverde, every class studies the cloud forest each week. Children use English and Spanish to explore the forest and help look after the school grounds.
 
 **Review note** — The current school homepage lists preschool to Grade 6. An older Grade 11 reference remains on the environmental education page.
+
+Photo on [card 27](https://labs.nexa.education/cool-schools#card-27) · [Cloud Forest School](<https://cloudforestschool.org/environmental-education/>)
 
 ### School card
 
@@ -1212,6 +1268,8 @@ Stratford, London, UK · [School or project website](<https://school21.org.uk/>)
 
 What would you change about your school? At School 21, Year 9 pupils learn how to make a case for it. Speaking and listening are taught in every subject, from the age of four.
 
+Photo on [card 28](https://labs.nexa.education/cool-schools#card-28) · [astudio](<https://www.astudio.co.uk/school-21>)
+
 ### School card
 
 **Speaking is a subject here**  
@@ -1255,6 +1313,8 @@ Card and summary sources · [1](<https://school21.org.uk/oracy/>) · [2](<https:
 Doncaster, England, UK · [School or project website](<https://xpschool.org/>)
 
 What does Doncaster owe to mining? At XP, pupils investigate a question like this across several subjects, then share their work with an audience.
+
+Photo on [card 29](https://labs.nexa.education/cool-schools#card-29) · [GBE Converge](<https://gbeconverge.com/projects/xp-school/>)
 
 ### School card
 
@@ -1301,6 +1361,8 @@ Barry, Wales, UK · [School or project website](<https://www.cadoxtonprimaryscho
 Families at Cadoxton can shop for surplus food and choose what to pay. The shop and café give children a way to explore who gets to eat well and what happens to food that goes unsold.
 
 **Review note** — Big Bocs Bwyd describes Cadoxton’s shop and café. The Welsh Government case study describes the wider programme. The project partner’s page has an unexpected URL but identifies Cadoxton by name.
+
+Photo on [card 30](https://labs.nexa.education/cool-schools#card-30) · [Cadoxton Primary School](<https://www.cadoxtonprimaryschool.com/big-bocs-bwyd>)
 
 ### School card
 
