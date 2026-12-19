@@ -10,7 +10,7 @@ The entries describe what schools, partners and public bodies report. They do no
 
 We compared the cards and classroom ideas with published information from schools, public bodies, project partners and reporting. The references below show which sources informed each entry. Questions addressed to the player are prompts written by Nexa. Inclusion does not imply endorsement by a school. Nexa’s own entry describes a proposed model. Fees and admissions arrangements can change.
 
-The live cards link to photo sources. Photos are resized and may be cropped to fit. The download uses Nexa’s illustrations. Each photograph has its own terms and is excluded from this repository’s licences.
+The live cards link to photo sources. Each card shows the full photograph, resized to fit. The download uses Nexa’s illustrations. Each photograph has its own terms and is excluded from this repository’s licences.
 
 ## Schools
 
